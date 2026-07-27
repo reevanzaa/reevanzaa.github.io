@@ -35,6 +35,7 @@ const BUILDS=[
    stack:["Python","OpenCV","NumPy","Tkinter"],link:"https://github.com/reevanza/Iris-Sotoshop",linkLabel:"OPEN GITHUB"},
   {vno:"TOME 07",rank:"C",kind:"GEOSPATIAL · INTERNSHIP",title:"SPKLU P-Median",
    glyph:'<path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+   imageUrl: "pmedian_result_map.png",
    summary:"Spatial data acquisition for optimal EV charging station placement in Bandung City.",
    detail:"Full Python pipeline: road network, candidate sites, demand points, ground truth validation — P-Median model.",
    stack:["Python","GeoPandas","OSMnx","P-Median"],link:"#",linkLabel:"VIEW DETAIL"}
