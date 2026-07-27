@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REEVANZA ABEL DESTA ARIFIN Portfolio</title>
+<meta name="description" content="Reevanza Abel Desta Arifin — AI Engineer & Mobile App Developer. Portfolio of ML, Computer Vision, GAN, and Mobile Development projects.">
+<meta name="keywords" content="AI Engineer, Machine Learning, Computer Vision, Mobile Developer, Flutter, Android, PyTorch, GAN, Portfolio">
+<meta name="author" content="Reevanza Abel Desta Arifin">
+<meta property="og:title" content="REEVANZA — Adventurer's Portfolio">
+<meta property="og:description" content="AI Engineer & Mobile App Developer specializing in ML, Computer Vision, and Mobile Development. Based in Bandung, Indonesia.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="REEVANZA Portfolio">
+<meta name="twitter:description" content="AI Engineer & Mobile App Developer — ML, Computer Vision & Mobile Dev portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ============ LOADING / INTRO SCREEN ============ -->
+<div id="loadScreen" role="status" aria-label="Loading portfolio">
+  <div class="ls-inner">
+    <svg class="ls-crest" viewBox="0 0 200 245" fill="none" stroke="currentColor" stroke-linejoin="round">
+      <path d="M100 6 L192 44 L192 134 Q192 202 100 240 Q8 202 8 134 L8 44 Z" stroke-width="1.4"/>
+      <path d="M100 18 L180 52 L180 133 Q180 194 100 228 Q20 194 20 133 L20 52 Z" stroke-width=".9"/>
+      <line x1="20" y1="122" x2="180" y2="122" stroke-width=".9"/>
+      <line x1="100" y1="52" x2="100" y2="228" stroke-width=".9"/>
+      <path d="M62 44 L68 26 L80 40 L100 18 L120 40 L132 26 L138 44" stroke-width="1.2"/>
+      <circle cx="68" cy="23" r="3" fill="currentColor" stroke="none"/>
+      <circle cx="100" cy="15" r="4" fill="currentColor" stroke="none"/>
+      <circle cx="132" cy="23" r="3" fill="currentColor" stroke="none"/>
+      <path d="M60 78 L63 87 L73 87 L65.5 92.5 L68.5 101.5 L60 96 L51.5 101.5 L54.5 92.5 L47 87 L57 87 Z" stroke-width=".7"/>
+      <path d="M140 78 L143 87 L153 87 L145.5 92.5 L148.5 101.5 L140 96 L131.5 101.5 L134.5 92.5 L127 87 L137 87 Z" stroke-width=".7"/>
+      <path d="M60 134 L63 143 L73 143 L65.5 148.5 L68.5 157.5 L60 152 L51.5 157.5 L54.5 148.5 L47 143 L57 143 Z" stroke-width=".7"/>
+      <path d="M140 134 L143 143 L153 143 L145.5 148.5 L148.5 157.5 L140 152 L131.5 157.5 L134.5 148.5 L127 143 L137 143 Z" stroke-width=".7"/>
+      <circle cx="100" cy="122" r="10" stroke-width="1"/>
+      <path d="M100 113 L103 119 L110 119 L104.5 123 L107 130 L100 126 L93 130 L95.5 123 L90 119 L97 119 Z" stroke-width=".7" fill="currentColor" opacity=".6"/>
+      <ellipse cx="100" cy="122" rx="88" ry="105" stroke-width=".4" opacity=".35" stroke-dasharray="4 6"/>
+    </svg>
+    <div class="ls-title">ADVENTURER'S GUILD</div>
+    <div class="ls-sub">Portfolio · Reevanza A.D.A.</div>
+    <div class="ls-bar"><div class="ls-fill"></div></div>
+  </div>
+</div>
+
+<!-- Scroll progress bar -->
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<svg class="ink-defs" aria-hidden="true">
+  <filter id="inkedge"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.014" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<!-- ============ BACKGROUND GUILD CREST WATERMARK ============ -->
+<div class="bg-crest" aria-hidden="true">
+  <svg viewBox="0 0 200 245" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <!-- Outer shield -->
+    <path d="M100 6 L192 44 L192 134 Q192 202 100 240 Q8 202 8 134 L8 44 Z" stroke-width="1.4"/>
+    <!-- Inner shield border -->
+    <path d="M100 18 L180 52 L180 133 Q180 194 100 228 Q20 194 20 133 L20 52 Z" stroke-width=".9"/>
+    <!-- Horizontal divider -->
+    <line x1="20" y1="122" x2="180" y2="122" stroke-width=".9"/>
+    <!-- Vertical divider -->
+    <line x1="100" y1="52" x2="100" y2="228" stroke-width=".9"/>
+    <!-- Crown at top -->
+    <path d="M62 44 L68 26 L80 40 L100 18 L120 40 L132 26 L138 44" stroke-width="1.2"/>
+    <!-- Crown top gems -->
+    <circle cx="68" cy="23" r="3" fill="currentColor" stroke="none"/>
+    <circle cx="100" cy="15" r="4" fill="currentColor" stroke="none"/>
+    <circle cx="132" cy="23" r="3" fill="currentColor" stroke="none"/>
+    <!-- Stars in four quadrants -->
+    <path d="M60 78 L63 87 L73 87 L65.5 92.5 L68.5 101.5 L60 96 L51.5 101.5 L54.5 92.5 L47 87 L57 87 Z" stroke-width=".7"/>
+    <path d="M140 78 L143 87 L153 87 L145.5 92.5 L148.5 101.5 L140 96 L131.5 101.5 L134.5 92.5 L127 87 L137 87 Z" stroke-width=".7"/>
+    <path d="M60 134 L63 143 L73 143 L65.5 148.5 L68.5 157.5 L60 152 L51.5 157.5 L54.5 148.5 L47 143 L57 143 Z" stroke-width=".7"/>
+    <path d="M140 134 L143 143 L153 143 L145.5 148.5 L148.5 157.5 L140 152 L131.5 157.5 L134.5 148.5 L127 143 L137 143 Z" stroke-width=".7"/>
+    <!-- Center medallion -->
+    <circle cx="100" cy="122" r="10" stroke-width="1"/>
+    <path d="M100 113 L103 119 L110 119 L104.5 123 L107 130 L100 126 L93 130 L95.5 123 L90 119 L97 119 Z" stroke-width=".7" fill="currentColor" opacity=".6"/>
+    <!-- Decorative corner flourishes inside shield -->
+    <path d="M32 60 Q20 70 28 82" stroke-width=".6" opacity=".7"/>
+    <path d="M168 60 Q180 70 172 82" stroke-width=".6" opacity=".7"/>
+    <path d="M32 184 Q20 174 28 162" stroke-width=".6" opacity=".7"/>
+    <path d="M168 184 Q180 174 172 162" stroke-width=".6" opacity=".7"/>
+    <!-- Outer decorative ring (very subtle) -->
+    <ellipse cx="100" cy="122" rx="88" ry="105" stroke-width=".4" opacity=".4" stroke-dasharray="4 6"/>
+    <!-- Bottom banner scroll -->
+    <path d="M44 218 Q100 230 156 218 Q148 226 100 228 Q52 226 44 218 Z" stroke-width=".8" opacity=".6"/>
+  </svg>
+</div>
+
+<!-- ============ TOP NAVBAR ============ -->
+<header class="topnav">
+  <div class="nav-brand">
+    <div class="mini-portrait">
+      <img src="foto.jpg" alt="Reevanza" onerror="this.style.display='none'">
+      <span class="mph">R</span>
+    </div>
+    <div class="nav-brand-text">
+      <div class="log-name">REEVANZA</div>
+      <div class="log-rank">⚔ INFORMATICS</div>
+    </div>
+  </div>
+  <nav>
+    <ul class="route">
+      <li><a class="stop" href="#hero" data-stop="hero">
+        <svg class="s-ico" viewBox="0 0 24 24"><path d="M4 19V6l8-3 8 3v13"/><path d="M4 19h16"/><path d="M12 3v16"/></svg>PROLOGUE</a></li>
+      <li><a class="stop" href="#about" data-stop="about">
+        <svg class="s-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h4M8 13h8M8 17h8"/></svg>STATUS</a></li>
+      <li><a class="stop" href="#journey" data-stop="journey">
+        <svg class="s-ico" viewBox="0 0 24 24"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></svg>QUEST HISTORY</a></li>
+      <li><a class="stop" href="#grimoire" data-stop="grimoire">
+        <svg class="s-ico" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3z"/><path d="M5 4v16"/></svg>GRIMOIRE</a></li>
+      <li><a class="stop" href="#guild" data-stop="guild">
+        <svg class="s-ico" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 21l-4.9-2.6.9-5.5-4-3.9L9.5 8z"/></svg>GUILD</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="stage">
+<main class="pages">
+
+  <!-- ===== PANEL 1 · PROLOGUE ===== -->
+  <section class="chapter" id="hero">
+
+    <!-- Floating medieval decorations — parallax on cursor -->
+    <div class="hero-deco" aria-hidden="true">
+      <span class="hd hd-1" data-parallax="0.04">◆</span>
+      <span class="hd hd-2" data-parallax="-0.03">◇</span>
+      <span class="hd hd-3" data-parallax="0.06">◆</span>
+      <span class="hd hd-4" data-parallax="-0.025">✦</span>
+      <span class="hd hd-5" data-parallax="0.05">◇</span>
+      <div class="hd-shield" data-parallax="-0.015" aria-hidden="true">
+        <svg viewBox="0 0 60 72">
+          <path d="M30 4 L56 16 L56 44 Q56 62 30 70 Q4 62 4 44 L4 16 Z"/>
+          <path d="M30 12 L48 22 L48 43 Q48 58 30 65 Q12 58 12 43 L12 22 Z"/>
+          <path d="M30 30 L33 39 L42 39 L35.5 44.5 L38 54 L30 48.5 L22 54 L24.5 44.5 L18 39 L27 39 Z" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-left enter-left">
+      <span class="vol-badge"><span class="dot"></span>VOL.01 — THE SUMMONING</span>
+      <h1 class="hero-title disp">REEVANZA</h1>
+      <h1 class="hero-title disp">ABEL DESTA ARIFIN</h1>
+      <p class="hero-sub" id="heroSub" data-text="AI Engineer | Mobile App Developer"></p>
+      <p class="hero-lead">Informatics undergraduate with a strong interest in AI and Mobile Development. I explore how machine learning solves real-world problems while building intuitive, functional mobile apps.</p>
+      <div class="btn-row">
+        <a href="#about" class="btn important" data-sfx="START!"><svg class="b-ico" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg>BEGIN THE QUEST</a>
+        <a href="#grimoire" class="btn ghost" data-sfx="OPEN"><svg class="b-ico" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3z"/></svg>GRIMOIRE</a>
+        <button class="btn btn-cv" id="openCV" data-sfx="SCROLL!"><svg class="b-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>VIEW CV</button>
+      </div>
+    </div>
+
+    <figure class="hero-portrait enter-right" data-parallax="-0.02">
+      <div class="portrait">
+        <img src="foto.jpg" alt="Reevanza" onerror="this.style.display='none'">
+        <div class="ph">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2.4"/><path d="m3 17 5-4 4 3 3-2 6 5"/></svg>
+          <b>YOUR PHOTO HERE</b>
+          <small>place <code>foto.jpg</code> in the same folder</small>
+        </div>
+        <figcaption class="frame-cap"><span>ADVENTURER</span><span>RVZ-01</span></figcaption>
+      </div>
+    </figure>
+
+    <div class="scroll-cue">SCROLL — NEXT PAGE
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== PANEL 2 · STATUS ===== -->
+  <section class="chapter" id="about">
+    <div class="chapter-tag enter-right"><div class="num">02</div><div class="lbl">STATUS</div></div>
+    <div class="id-card-wrap">
+
+      <!-- Guild ID Card -->
+      <article class="panel pen-bold inked id-card enter-left">
+        <div class="idc-band">
+          <span class="idc-guild">◆ ADVENTURER'S GUILD CARD</span>
+          <span class="idc-reg">REG. NO. RVZ-001</span>
+        </div>
+        <div class="idc-body">
+          <div class="idc-left">
+            <div class="idc-photo">
+              <img src="foto.jpg" alt="Reevanza" onerror="this.style.display='none'">
+              <span class="mph">R</span>
+            </div>
+            <div class="idc-rank">  
+              <span class="idc-rank-label">RANK</span>
+            </div>
+            <button class="btn open-status idc-btn" id="openStatus" data-sfx="STATUS!">
+              <svg class="b-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>STATUS
+            </button>
+          </div>
+          <div class="idc-right">
+            <div class="idc-name">REEVANZA ABEL DESTA ARIFIN</div>
+            <div class="idc-class">Informatics Adventurer</div>
+            <div class="orn-line" style="margin:14px 0 10px"><span>◆</span></div>
+            <dl>
+              <div class="stat-line"><dt>REALM</dt><dd>Telkom University, Bandung</dd></div>
+              <div class="stat-line"><dt>AFFINITY</dt><dd>ML / Computer Vision · Mobile Dev</dd></div>
+              <div class="stat-line"><dt>UNIQUE SKILL</dt><dd>Medical Image GAN · NLP Indonesia</dd></div>
+              <div class="stat-line" style="border-bottom:none"><dt>HOME BASE</dt><dd>Bandung, Indonesia</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="idc-footer">
+          <span>ISSUED BY: ADVENTURER'S GUILD · BANDUNG CHAPTER</span>
+          <span>YEAR 2026</span>
+        </div>
+      </article>
+
+      <!-- Skill Tome -->
+      <article class="panel pen-bold inked skew-r skill-tome enter-right e-d1">
+        <h3>SKILL TOME</h3>
+        <span class="jp" style="letter-spacing:.4em;color:var(--tone);font-size:.78rem">スキルトーム</span>
+        <div class="orn-line" style="margin:8px 0 0"><span>◆</span></div>
+
+        <div class="skill-cat">
+          <div class="skill-cat-label">PROGRAMMING LANGUAGES</div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Kotlin</span><span class="tag">Dart</span><span class="tag">Java</span>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <div class="skill-cat-label">AI / MACHINE LEARNING</div>
+          <div class="tags">
+            <span class="tag">PyTorch</span><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">GANs</span><span class="tag">cGAN</span><span class="tag">Pix2Pix</span><span class="tag">NLP</span><span class="tag">Image Segmentation</span><span class="tag">vLLM</span>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <div class="skill-cat-label">MOBILE DEVELOPMENT</div>
+          <div class="tags">
+            <span class="tag">Android</span><span class="tag">Flutter</span><span class="tag">Jetpack Compose</span><span class="tag">REST API</span>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <div class="skill-cat-label">TOOLS & FRAMEWORKS</div>
+          <div class="tags">
+            <span class="tag">Git</span><span class="tag">Laravel</span><span class="tag">Google Colab</span><span class="tag">Jupyter</span><span class="tag">Draw.io</span><span class="tag">PlantUML</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== PANEL 3 · JOURNEY ===== -->
+  <section class="chapter" id="journey">
+    <div class="chapter-tag enter-right"><div class="num">03</div><div class="lbl">JOURNEY</div></div>
+    <h2 class="disp enter-up" style="font-size:clamp(2.2rem,6vw,4rem);margin-bottom:10px">QUEST HISTORY</h2>
+    <div class="orn-line enter-up e-d1" style="margin-bottom:28px"><span>◆</span></div>
+    <div class="journey">
+      <div class="journey-spine"></div>
+      <div class="frame reveal">
+        <div class="node"><div class="beat"></div></div>
+        <div class="panel pen-bold inked card">
+          <div class="arc">ARC V · 2025-2026</div><h3>Research Intern — LLM Problem Generator</h3>
+          <div class="org">LARGE LANGUAGE MODEL (vLLM) · RESEARCH INTERN</div>
+          <p>Built an automatic problem generator using vLLM, producing 1,000+ questions with ~90% accuracy in one month. Collaborated with a research supervisor to improve model performance by up to 40%.</p>
+          <div class="tags"><span class="tag">vLLM</span><span class="tag">LLM</span><span class="tag">NLP</span></div>
+        </div>
+      </div>
+      <div class="frame reveal d2">
+        <div class="node"><div class="beat"></div></div>
+        <div class="panel pen-bold inked card">
+          <div class="arc">ARC IV · 2025</div><h3>Literature — Histopathology Synthesis</h3>
+          <div class="org">FACULTY OF INFORMATICS · TELKOM U.</div>
+          <p>Lung cancer histopathology synthesis (ADC &amp; SCC) via Pix2Pix cGAN (U-Net + PatchGAN). Evaluated with FID, SSIM, PSNR, IS.</p>
+          <div class="tags"><span class="tag">PYTORCH</span><span class="tag">cGAN</span><span class="tag">Pix2Pix</span><span class="tag">MEDICAL</span></div>
+        </div>
+      </div>
+      <div class="frame reveal d3">
+        <div class="node"><div class="beat"></div></div>
+        <div class="panel pen-bold inked card">
+          <div class="arc">ARC III · 2025</div><h3>Internship — SPKLU Optimization</h3>
+          <div class="org">SPATIAL DATA · BANDUNG CITY</div>
+          <p>Spatial data pipeline for optimal EV station placement via P-Median model: road network, candidate sites, demand points, ground truth.</p>
+          <div class="tags"><span class="tag">PYTHON</span><span class="tag">GEOSPATIAL</span><span class="tag">P-MEDIAN</span></div>
+        </div>
+      </div>
+      <div class="frame reveal" style="transition-delay:.34s">
+        <div class="node"><div class="beat"></div></div>
+        <div class="panel pen-bold inked card">
+          <div class="arc">ARC II · 2024</div><h3>Lab Assistant — OOP</h3>
+          <div class="org">TEACHING ASSISTANT · 15 MODULES</div>
+          <p>Assisted OOP lab sessions: 15 modules, assignment grading, semester reporting with 100% attendance.</p>
+          <div class="tags"><span class="tag">JAVA</span><span class="tag">OOP</span><span class="tag">TEACHING</span></div>
+        </div>
+      </div>
+      <div class="frame reveal" style="transition-delay:.46s">
+        <div class="node"><div class="beat"></div></div>
+        <div class="panel pen-bold inked card">
+          <div class="arc">ARC I · 2021</div><h3>Foundation — Informatics Begins</h3>
+          <div class="org">TELKOM UNIVERSITY · BANDUNG</div>
+          <p>Started the adventure: built programming foundations in Java &amp; Python, explored algorithms, data structures, and the vast world of computer science fundamentals.</p>
+          <div class="tags"><span class="tag">JAVA</span><span class="tag">PYTHON</span><span class="tag">ALGORITHMS</span><span class="tag">DATA STRUCTURES</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PANEL 4 · GRIMOIRE ===== -->
+  <section class="chapter" id="grimoire">
+    <div class="chapter-tag enter-right"><div class="num">04</div><div class="lbl">GRIMOIRE</div></div>
+    <h2 class="disp enter-up" style="font-size:clamp(2.2rem,6vw,4rem);margin-bottom:8px">THE GRIMOIRE</h2>
+    <div class="orn-line enter-up e-d1" style="margin-bottom:10px"><span>◆</span></div>
+    <p class="enter-up e-d2" style="color:var(--tone);margin-bottom:28px;max-width:52ch">Spells mastered. Click any tome to reveal the full details: tech stack, role, and links.</p>
+    <div class="grim-grid" id="grimGrid"></div>
+  </section>
+
+  <!-- ===== PANEL 5 · GUILD ===== -->
+  <section class="chapter" id="guild">
+    <div class="chapter-tag enter-right"><div class="num">05</div><div class="lbl">GUILD</div></div>
+    <div class="guild">
+      <article class="panel pen-bold inked skew-l board enter-left">
+        <div class="guild-emblem-row">
+          <svg class="g-shield" viewBox="0 0 50 60" fill="none">
+            <path class="sh-outer" d="M25 3 L47 13 L47 36 Q47 52 25 58 Q3 52 3 36 L3 13 Z"/>
+            <path class="sh-inner" d="M25 10 L40 18 L40 35 Q40 47 25 53 Q10 47 10 35 L10 18 Z"/>
+            <path class="sh-star" d="M25 22 L27.4 29 L35 29 L28.8 33.4 L31.2 40 L25 35.8 L18.8 40 L21.2 33.4 L15 29 L22.6 29 Z"/>
+          </svg>
+          <div>
+            <h2>ADVENTURER'S GUILD</h2><span class="jp">冒険者ギルド</span>
+          </div>
+        </div>
+        <p style="margin-bottom:12px">Have a quest for me? Leave it on the board.</p>
+        <div class="line-item"><svg class="l-ico" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><div><h4>EMAIL</h4><a href="mailto:exsnois@gmail.com">exsnois@gmail.com</a></div></div>
+        <div class="line-item"><svg class="l-ico" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><div><h4>GITHUB</h4><a href="https://github.com/reevanza" target="_blank" rel="noopener">github.com/reevanza</a></div></div>
+        <div class="line-item"><svg class="l-ico" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><div><h4>LINKEDIN</h4><a href="https://www.linkedin.com/in/reevanzaa/" target="_blank" rel="noopener">https://www.linkedin.com/in/reevanzaa/</a></div></div>
+        <div class="line-item" style="border-bottom:none"><svg class="l-ico" viewBox="0 0 24 24"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h4>HOME REALM</h4>Bandung, Indonesia</div></div>
+      </article>
+
+      <article class="panel pen-bold inked skew-r form-card enter-right e-d2">
+        <h3 style="font-size:1.8rem;margin-bottom:16px">POST A QUEST</h3>
+        <div class="field"><label for="f-name">ADVENTURER NAME</label><input id="f-name" type="text" placeholder="Your name"></div>
+        <div class="field"><label for="f-mail">SENDING CRYSTAL</label><input id="f-mail" type="email" placeholder="your@email.com"></div>
+        <div class="field"><label for="f-msg">QUEST DETAIL</label><textarea id="f-msg" placeholder="Describe your quest..."></textarea></div>
+        <button class="btn important" id="sendBtn" data-sfx="SEND!"><svg class="b-ico" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>SEND QUEST</button>
+      </article>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- STATUS WINDOW popup -->
+<div class="sw" id="statusWindow" aria-hidden="true">
+  <div class="sw-inner">
+    <div class="sw-top"><span>◆ STATUS WINDOW</span><button class="sw-close" id="swClose" aria-label="Close">✕</button></div>
+    <div class="sw-body">
+      <div class="sw-portrait"><img src="foto.jpg" alt="Reevanza" onerror="this.style.display='none'"><span class="mph">R</span></div>
+      <div>
+        <h3>REEVANZA A.D.A</h3>
+        <div class="cls">CLASS · INFORMATICS ADVENTURER</div>
+        <div class="bar"><div class="lb"><span>HP · FOCUS</span><span>88</span></div><div class="tr"><div class="fl" style="width:88%"></div></div></div>
+        <div class="bar"><div class="lb"><span>MP · CREATIVITY</span><span>82</span></div><div class="tr"><div class="fl" style="width:82%"></div></div></div>
+        <div class="bar"><div class="lb"><span>STR · ML / CV</span><span>92</span></div><div class="tr"><div class="fl" style="width:92%"></div></div></div>
+        <div class="bar"><div class="lb"><span>DEX · MOBILE</span><span>80</span></div><div class="tr"><div class="fl" style="width:80%"></div></div></div>
+        <div class="bar"><div class="lb"><span>INT · PYTHON</span><span>95</span></div><div class="tr"><div class="fl" style="width:95%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-inner panel pen-bold"><button class="reader-close" id="readerClose" aria-label="Close">✕</button>
+  <div class="reader-body" id="readerBody"></div></div>
+</div>
+
+<div class="secret" id="secret" aria-hidden="true">
+  <div class="secret-inner panel pen-bold inked"><button class="secret-close" id="secretClose" aria-label="Close">✕</button>
+    <div class="jp" style="letter-spacing:.5em;color:var(--tone)">隠しページ</div>
+    <div class="disp">HIDDEN SCROLL!</div>
+    <p>You cracked the ancient cipher. Real talk: every project here came after countless failed experiments, 2AM debug sessions, and stubborn determination. The grind never ends — and that's the real magic.</p>
+    <a class="btn important" href="cv.pdf" download data-sfx="FLASH!" id="secretCta"><svg class="b-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>DOWNLOAD CV</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- Custom cursor -->
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
+
+<!-- CV Modal -->
+<div class="cv-modal" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV Viewer">
+  <div class="cv-inner">
+    <div class="cv-header">
+      <span>◆ ADVENTURER'S RESUME</span>
+      <button class="cv-close-btn" id="cvClose" aria-label="Close CV">✕ CLOSE</button>
+    </div>
+    <object class="cv-embed" data="CV_Reevanza_Abel_Desta_Arifin.pdf" type="application/pdf">
+      <div class="cv-fallback">
+        <p>PDF viewer not available in this browser.</p>
+        <a class="btn important" href="CV_Reevanza_Abel_Desta_Arifin.pdf" download>
+          <svg class="b-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          DOWNLOAD CV
+        </a>
+      </div>
+    </object>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

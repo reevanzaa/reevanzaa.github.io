@@ -1,0 +1,1042 @@
+/* ============================================================
+   Medieval Fantasy Guild Theme — Parchment · Dark Wood · Gold
+   ============================================================ */
+:root {
+  --ink: #EFE3C0;        /* warm cream text */
+  --paper: #0D0A18;      /* very dark bg */
+  --tone: #B8A060;       /* muted warm gold — secondary text */
+  --soft: #1A1530;       /* dark panel bg */
+  --gold: #B87A28;       /* richer, darker gold — better contrast */
+  --gold-light: #E8B84B; /* bright gold accent */
+  --crimson: #7A1F1F;    /* heraldic red */
+  --magic: #1E1436;
+  --magic-mid: #3D2B6B;
+  --magic-glow: #A892CC; /* muted lavender — less saturated */
+  --nav-h: 64px;
+
+  --pen-thin: 1.5px;
+  --pen: 3px;
+  --pen-bold: 5px;
+
+  --ease-comic: cubic-bezier(.2,1.4,.3,1);
+  --ease-ink: cubic-bezier(.65,0,.35,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--paper);
+  /* Diagonal argyle diamond grid — medieval heraldic feel */
+  background-image:
+    repeating-linear-gradient( 45deg, transparent, transparent 34px, rgba(196,136,58,.1) 34px, rgba(196,136,58,.1) 35px),
+    repeating-linear-gradient(-45deg, transparent, transparent 34px, rgba(196,136,58,.1) 34px, rgba(196,136,58,.1) 35px);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: auto;
+}
+::selection { background: var(--gold); color: var(--paper); }
+svg.ink-defs { position: absolute; width: 0; height: 0; }
+
+/* TIPOGRAFI */
+.disp { font-family: 'Bangers', cursive; letter-spacing: .03em; line-height: .9; }
+.jp { font-family: 'Shippori Mincho', serif; font-weight: 800; }
+h1,h2,h3,h4,h5 { font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: .98; }
+p { line-height: 1.75; }
+
+/* ============================================================
+   PANEL
+   ============================================================ */
+.panel {
+  position: relative;
+  background: var(--soft);
+  border: var(--pen) solid var(--ink);
+  border-radius: 2px;
+  filter: url(#inkedge);
+}
+.pen-thin { border-width: var(--pen-thin); }
+.pen-bold { border-width: var(--pen-bold); box-shadow: 4px 4px 0 var(--tone), inset 0 0 0 1.5px rgba(196,136,58,.18); }
+.skew-l { transform: rotate(-.8deg); }
+.skew-r { transform: rotate(.6deg); }
+
+/* Gold ink-splatter ornament corner */
+.inked::before {
+  content: "";
+  position: absolute;
+  top: -18px; left: -14px;
+  width: 48px; height: 48px;
+  background: var(--gold);
+  z-index: 3;
+  clip-path: polygon(0 20%,25% 0,55% 22%,80% 5%,100% 40%,78% 60%,100% 85%,60% 78%,40% 100%,20% 72%,0 88%,15% 50%);
+  transform: rotate(-16deg) scale(.8);
+}
+
+/* ============================================================
+   TOP NAVBAR — dark medieval bar
+   ============================================================ */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: var(--nav-h);
+  background: linear-gradient(135deg, #1A0F07 0%, #2C1808 100%);
+  border-bottom: 2.5px solid var(--gold);
+  box-shadow: 0 2px 24px rgba(0,0,0,.5);
+  display: flex;
+  align-items: center;
+  padding: 0 3vw;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 22px;
+  border-right: 1px solid rgba(196,136,58,.3);
+  flex: none;
+}
+.nav-brand-text { line-height: 1; }
+.nav-brand .log-name { font-family: 'Anton'; font-size: .95rem; color: var(--gold-light); letter-spacing: .04em; }
+.nav-brand .log-rank { font-family: 'Bangers'; font-size: .8rem; letter-spacing: .08em; color: var(--gold); margin-top: 2px; }
+
+.mini-portrait {
+  width: 40px; height: 40px;
+  border: 2px solid var(--gold);
+  overflow: hidden; flex: none;
+  position: relative; background: var(--soft);
+}
+.mini-portrait img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.3) contrast(1.05); position: absolute; inset: 0; z-index: 2; }
+.mini-portrait .mph { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Anton'; font-size: 1rem; color: var(--tone); z-index: 1; }
+
+/* Horizontal nav links */
+.route { list-style: none; display: flex; flex: 1; padding: 0 0 0 4px; }
+.stop {
+  display: flex; align-items: center; gap: 7px;
+  padding: 0 14px; height: var(--nav-h);
+  font-family: 'Anton'; letter-spacing: .06em; font-size: .82rem;
+  color: rgba(239,227,192,.65);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color .18s, border-color .18s, background .18s;
+  white-space: nowrap;
+}
+.stop:hover, .stop:focus-visible {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+  background: rgba(196,136,58,.09);
+  outline: none;
+}
+.stop.done { color: var(--gold); border-bottom-color: rgba(196,136,58,.35); }
+.stop .s-no { display: none; }
+.s-ico { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; flex: none; }
+.log-foot { font-size: .54rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(196,136,58,.38); flex: none; padding-left: 16px; border-left: 1px solid rgba(196,136,58,.18); white-space: nowrap; }
+
+/* EXP — hidden, tracking runs in JS for awards */
+.exp { display: none; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.stage { display: block; }
+.pages { padding-top: var(--nav-h); position: relative; }
+.chapter {
+  min-height: 100vh;
+  padding: 80px 7vw;
+  position: relative;
+  border-bottom: var(--pen-bold) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.chapter-tag { position: absolute; top: 26px; right: 7vw; text-align: right; }
+.chapter-tag .num { font-family: 'Bangers'; font-size: 2.8rem; line-height: .8; color: var(--gold); }
+.chapter-tag .lbl { font-family: 'Anton'; letter-spacing: .28em; font-size: .64rem; color: var(--ink); opacity: .55; }
+
+.reveal { opacity: 0; transform: translateY(30px) scale(.97); transition: opacity .5s var(--ease-ink), transform .6s var(--ease-comic); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d2 { transition-delay: .12s; }
+.reveal.d3 { transition-delay: .22s; }
+
+/* ============================================================
+   HERO — Single panel, portrait absolute right
+   ============================================================ */
+#hero {
+  padding: 10vh 7vw 9vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5vw;
+  background:
+    radial-gradient(ellipse at 75% 48%, rgba(196,136,58,.12) 0%, transparent 50%),
+    var(--paper);
+}
+
+/* Medieval L-corner ornaments */
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 0    / 2px 60px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 0    / 60px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 0 / 2px 60px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 0 / 60px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 100% / 2px 60px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 100% / 60px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 100% / 2px 60px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 100% 100% / 60px 2px no-repeat;
+  opacity: .38;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Text — flex: 1, fills remaining space */
+.hero-left {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Portrait — flex sibling, in-flow, properly aligned */
+.hero-portrait {
+  flex: none;
+  width: min(380px, 38%);
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  transform: rotate(1.8deg);
+}
+
+/* Rotated decorative frame behind portrait */
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border: 2px solid rgba(196,136,58,.22);
+  transform: rotate(-3deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================================
+   SCROLL ENTRANCE ANIMATIONS
+   ============================================================ */
+.enter-left {
+  opacity: 0;
+  transform: translateX(-52px);
+  transition: opacity .7s var(--ease-ink), transform .85s var(--ease-comic);
+}
+.enter-right {
+  opacity: 0;
+  transform: translateX(52px);
+  transition: opacity .7s var(--ease-ink), transform .85s var(--ease-comic);
+}
+.enter-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .65s var(--ease-ink), transform .75s var(--ease-comic);
+}
+.enter-left.in, .enter-right.in, .enter-up.in {
+  opacity: 1;
+  transform: none;
+}
+.e-d1 { transition-delay: .12s; }
+.e-d2 { transition-delay: .26s; }
+.e-d3 { transition-delay: .42s; }
+.e-d4 { transition-delay: .58s; }
+
+.vol-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: var(--pen) solid var(--gold); padding: 6px 14px;
+  font-family: 'Anton'; letter-spacing: .18em; font-size: .7rem;
+  width: max-content; margin-bottom: 10px;
+  background: var(--soft); color: var(--tone);
+}
+.vol-badge .dot { width: 10px; height: 10px; background: var(--gold); }
+
+.hero-rank {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Bangers'; font-size: 1.1rem; letter-spacing: .1em;
+  color: var(--gold); margin-bottom: 18px;
+}
+.hero-rank .star { color: var(--gold-light); }
+
+/* Title sizes */
+h1.hero-title { font-size: clamp(4rem, 10vw, 8.5rem); margin: 0 0 2px; }
+h5.hero-title { font-size: clamp(1.1rem, 3vw, 2.6rem); color: var(--tone); margin: 0 0 4px; opacity: .85; }
+.hero-sub { font-family: 'Anton'; font-size: clamp(.9rem, 1.7vw, 1.25rem); max-width: 34ch; margin: 12px 0 20px; color: var(--ink); letter-spacing: .04em; } 
+.hero-lead { max-width: 46ch; color: var(--tone); margin-bottom: 30px; font-size: .95rem; line-height: 1.8; }
+
+.scroll-cue { position: absolute; bottom: 24px; left: 7vw; font-family: 'Anton'; letter-spacing: .22em; font-size: .66rem; display: flex; align-items: center; gap: 10px; animation: bob 1.9s ease-in-out infinite; color: var(--tone); }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* ============================================================
+   PORTRAIT FRAME
+   ============================================================ */
+.portrait {
+  position: relative; aspect-ratio: 3/4;
+  border: var(--pen-bold) solid var(--ink);
+  background: var(--soft); overflow: hidden;
+  filter: url(#inkedge);
+  box-shadow: inset 0 0 0 2px rgba(196,136,58,.35), 10px 10px 0 var(--tone), 0 0 40px rgba(100,70,30,.14);
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) contrast(1.06); z-index: 2; display: block; }
+.portrait .ph { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; text-align: center; gap: 8px; padding: 24px; background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(100,70,30,.05) 12px 13px); }
+.portrait .ph .icon { width: 56px; height: 56px; stroke: var(--tone); stroke-width: 1.6; fill: none; }
+.portrait .ph b { font-family: 'Anton'; letter-spacing: .14em; font-size: .85rem; }
+.portrait .ph small { font-family: 'Inter'; font-size: .7rem; color: var(--tone); max-width: 20ch; }
+.portrait::after { content: ""; position: absolute; inset: 8px; border: var(--pen-thin) solid var(--gold); z-index: 3; pointer-events: none; clip-path: polygon(0 0,26px 0,26px 3px,3px 3px,3px 26px,0 26px,0 100%,26px 100%,26px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 26px),0 calc(100% - 26px)); }
+.frame-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--gold); color: #1A0F07; font-family: 'Anton'; letter-spacing: .14em; font-size: .66rem; padding: 8px 12px; display: flex; justify-content: space-between; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  --bg: var(--gold); --fg: var(--ink);
+  display: inline-flex; align-items: center; gap: 11px;
+  font-family: 'Anton'; letter-spacing: .07em; font-size: 1rem; text-transform: uppercase;
+  background: var(--bg); color: var(--fg);
+  border: var(--pen) solid var(--ink); padding: 14px 22px;
+  cursor: pointer; text-decoration: none; position: relative;
+  transition: transform .14s var(--ease-comic);
+}
+.btn.ghost { --bg: var(--paper); --fg: var(--ink); }
+.btn.important { --bg: var(--crimson); --fg: var(--ink); }
+.btn:hover { transform: translate(-3px,-3px); }
+.btn:hover::after { content: ""; position: absolute; inset: 0; border: var(--pen) solid var(--ink); transform: translate(6px,6px); z-index: -1; background: var(--tone); }
+.btn:active { transform: scale(.95); }
+.btn .b-ico { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; fill: none; }
+.btn.important:hover { animation: shake .32s var(--ease-comic); }
+@keyframes shake { 0%,100%{transform:translate(-3px,-3px)} 30%{transform:translate(-5px,-1px) rotate(-1deg)} 60%{transform:translate(-1px,-5px) rotate(1deg)} }
+.btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Ornamental divider */
+.orn-line { display: flex; align-items: center; gap: 12px; margin: 14px 0; }
+.orn-line::before { content: ""; flex: 1; height: 1.5px; background: linear-gradient(to right, rgba(196,136,58,.06), var(--gold)); }
+.orn-line::after  { content: ""; flex: 1; height: 1.5px; background: linear-gradient(to left,  rgba(196,136,58,.06), var(--gold)); }
+.orn-line span { font-family: 'Bangers'; color: var(--gold); font-size: .85rem; letter-spacing: .2em; white-space: nowrap; }
+
+/* ============================================================
+   STATUS — Guild ID Card
+   ============================================================ */
+.id-card-wrap { display: grid; grid-template-columns: 1fr .82fr; gap: 36px; align-items: start; }
+
+.id-card { padding: 0; overflow: hidden; }
+.idc-band {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  padding: 10px 22px; display: flex; justify-content: space-between; align-items: center;
+}
+.idc-guild { font-family: 'Anton'; letter-spacing: .14em; font-size: .72rem; color: #1A0F07; }
+.idc-reg { font-family: 'Bangers'; font-size: .9rem; letter-spacing: .08em; color: #1A0F07; opacity: .75; }
+.idc-body { display: grid; grid-template-columns: 148px 1fr; }
+.idc-left {
+  padding: 18px 14px; border-right: var(--pen) solid var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: linear-gradient(160deg, var(--soft) 0%, var(--paper) 100%);
+}
+.idc-photo {
+  width: 100%; aspect-ratio: 3/4; border: 2px solid var(--gold);
+  overflow: hidden; position: relative; background: var(--soft); box-shadow: 2px 2px 0 var(--tone);
+}
+.idc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) contrast(1.05); z-index: 2; }
+.idc-photo .mph { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Anton'; font-size: 2rem; color: var(--tone); z-index: 1; }
+.idc-rank { display: flex; align-items: center; gap: 8px; }
+.idc-rank .rank-badge { position: relative; top: auto; left: auto; }
+.idc-rank-label { font-family: 'Anton'; letter-spacing: .14em; font-size: .6rem; color: var(--tone); }
+.idc-btn { font-size: .7rem !important; padding: 8px 12px !important; width: 100%; justify-content: center; }
+.idc-right { padding: 22px 26px; }
+.idc-name { font-family: 'Anton'; font-size: 1.55rem; line-height: 1; letter-spacing: .02em; }
+.idc-class { font-family: 'Bangers'; font-size: 1.05rem; letter-spacing: .1em; color: var(--tone); margin-top: 4px; }
+.idc-footer {
+  padding: 10px 20px; border-top: var(--pen) solid var(--ink);
+  display: flex; justify-content: space-between;
+  font-family: 'Anton'; letter-spacing: .09em; font-size: .58rem; color: var(--tone);
+  background: linear-gradient(to right, var(--soft), var(--paper));
+}
+.stat-line { display: flex; justify-content: space-between; border-bottom: 1.5px dashed rgba(196,136,58,.25); padding: 9px 0; font-size: .9rem; }
+.stat-line dt { font-family: 'Anton'; letter-spacing: .06em; color: var(--tone); font-size: .78rem; }
+.stat-line dd { text-align: right; max-width: 62%; color: var(--ink); }
+
+/* ============================================================
+   SKILL TOME — categorized badges
+   ============================================================ */
+.skill-tome { padding: 26px; display: flex; flex-direction: column; }
+.skill-tome h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.skill-cat { margin-top: 16px; }
+.skill-cat-label {
+  font-family: 'Anton'; letter-spacing: .14em; font-size: .62rem; color: var(--tone);
+  border-bottom: 1.5px solid rgba(196,136,58,.3); padding-bottom: 5px; margin-bottom: 8px;
+}
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-family: 'Anton'; letter-spacing: .08em; font-size: .64rem; border: 2px solid var(--gold); padding: 4px 9px; background: var(--soft); color: var(--ink); }
+
+/* ============================================================
+   JOURNEY
+   ============================================================ */
+.journey { display: flex; flex-direction: column; position: relative; }
+.journey-spine { position: absolute; left: 38px; top: 0; bottom: 0; width: var(--pen); background: linear-gradient(to bottom, var(--gold-light), var(--gold), var(--tone)); }
+.frame { display: grid; grid-template-columns: 78px 1fr; position: relative; }
+.frame .node { display: flex; justify-content: center; }
+.node .beat { width: 26px; height: 26px; background: var(--gold); border: var(--pen) solid var(--ink); margin-top: 34px; transform: rotate(45deg); z-index: 2; box-shadow: 2px 2px 0 var(--tone); }
+.frame .card { margin: 16px 0 16px 8px; padding: 22px 26px; }
+.frame .arc { font-family: 'Bangers'; font-size: 1.4rem; line-height: .8; letter-spacing: .03em; color: var(--gold); }
+.frame h3 { font-size: 1.5rem; margin: 2px 0; }
+.frame .org { font-family: 'Anton'; letter-spacing: .14em; font-size: .7rem; color: var(--tone); margin-bottom: 10px; }
+.frame p { font-size: .94rem; }
+.frame .tags { margin-top: 12px; }
+
+/* ============================================================
+   GRIMOIRE
+   ============================================================ */
+.grim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+.tome {
+  padding: 0; cursor: pointer; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 300px;
+  transition: transform .2s var(--ease-comic);
+  background: linear-gradient(160deg, #1A1530 0%, #0D0A18 100%);
+}
+.tome:hover { transform: translateY(-8px) rotate(-.8deg); box-shadow: 8px 8px 0 var(--tone); }
+.tome .cover { flex: 1; position: relative; border-bottom: var(--pen) solid var(--ink); display: grid; place-items: center; padding: 24px; }
+.tome .vno { position: absolute; top: 10px; right: 12px; font-family: 'Bangers'; font-size: 1.2rem; color: var(--tone); }
+.tome .glyph { width: 74px; height: 74px; stroke: var(--gold); stroke-width: 1.7; fill: none; position: relative; z-index: 2; }
+.tome .meta { padding: 16px 18px; position: relative; z-index: 2; background: inherit; }
+.tome h3 { font-size: 1.25rem; line-height: 1; }
+.tome .kind { font-family: 'Anton'; letter-spacing: .14em; font-size: .6rem; color: var(--tone); margin-top: 6px; }
+.tome .open-hint { position: absolute; bottom: 12px; right: 14px; font-family: 'Anton'; letter-spacing: .1em; font-size: .6rem; display: flex; gap: 6px; align-items: center; opacity: 0; transition: opacity .2s; color: var(--gold); }
+.tome:hover .open-hint { opacity: 1; }
+
+.rank-badge { position: absolute; top: 10px; left: 12px; font-family: 'Bangers'; font-size: 1.1rem; letter-spacing: .05em; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid; z-index: 3; }
+.rank-S { background: var(--gold-light); color: #1A0F07; border-color: var(--gold); }
+.rank-A { background: var(--crimson); color: var(--ink); border-color: #A83030; }
+.rank-B { background: #2A1D4E; color: var(--ink); border-color: #6B59BE; }
+.rank-C { background: #1E3D20; color: var(--ink); border-color: #4A7A40; }
+.rank-D { background: #3C2E1A; color: var(--ink); border-color: var(--tone); }
+
+/* Reader popup */
+.reader { position: fixed; inset: 0; z-index: 120; display: none; place-items: center; padding: 5vh 5vw; background: rgba(10,6,20,.9); }
+.reader.open { display: grid; animation: fade .3s var(--ease-comic); }
+@keyframes fade { from{opacity:0} to{opacity:1} }
+.reader-inner { background: linear-gradient(160deg, #1A1530 0%, #0E0B20 100%); border: var(--pen-bold) solid var(--gold); max-width: 760px; width: 100%; max-height: 88vh; overflow: auto; position: relative; box-shadow: 0 0 50px rgba(196,136,58,.35); }
+.reader-inner::before { content: ""; position: absolute; inset: 6px; border: var(--pen-thin) solid var(--gold); pointer-events: none; }
+.reader-body { padding: 38px 40px; }
+.reader-body .vno { font-family: 'Bangers'; font-size: 1.5rem; color: var(--gold); }
+.reader-body h2 { font-size: 2.3rem; margin: 2px 0 6px; }
+.reader-body .kind { font-family: 'Anton'; letter-spacing: .2em; font-size: .68rem; color: var(--tone); margin-bottom: 20px; }
+.reader-body p { margin-bottom: 16px; }
+.reader-close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 44px; height: 44px; border: var(--pen) solid var(--gold); background: var(--paper); cursor: pointer; display: grid; place-items: center; font-family: 'Anton'; font-size: 1.4rem; color: var(--ink); }
+.reader-close:hover { background: var(--gold); color: var(--paper); }
+.stack-title { font-family: 'Anton'; letter-spacing: .18em; font-size: .7rem; margin: 22px 0 10px; border-bottom: var(--pen-thin) solid var(--gold); padding-bottom: 6px; color: var(--tone); }
+.reader .btn { margin-top: 8px; }
+.reader-rank { display: inline-flex; align-items: center; gap: 8px; font-family: 'Bangers'; font-size: 1.2rem; letter-spacing: .08em; margin-bottom: 6px; }
+
+/* ============================================================
+   GUILD — Quest Board (dark wood)
+   ============================================================ */
+.guild { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; }
+.board { padding: 30px; background: linear-gradient(160deg, #3D2010 0%, #2C1808 100%); border-color: #1A0A02; color: var(--ink); box-shadow: 6px 6px 0 #1A0A02; filter: url(#inkedge); }
+.board.inked::before { background: var(--gold); }
+.guild-emblem-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.g-shield { width: 56px; height: 66px; flex: none; }
+.g-shield .sh-outer { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; }
+.g-shield .sh-inner { fill: none; stroke: rgba(196,136,58,.5); stroke-width: 1.5; stroke-linejoin: round; }
+.g-shield .sh-star { fill: var(--gold); }
+.board h2 { font-size: 2.3rem; margin-bottom: 2px; color: var(--gold-light); }
+.board .jp { color: var(--gold); letter-spacing: .4em; display: block; margin-bottom: 12px; }
+.board > p { color: rgba(239,227,192,.75); margin-bottom: 14px; }
+.line-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(196,136,58,.25); }
+.line-item .l-ico { width: 26px; height: 26px; stroke: var(--gold); stroke-width: 1.8; fill: none; flex: none; margin-top: 2px; }
+.line-item h4 { font-family: 'Anton'; letter-spacing: .06em; font-size: 1rem; color: var(--gold); }
+.line-item a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(239,227,192,.3); }
+.line-item a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+.line-item > div { color: rgba(239,227,192,.85); }
+.form-card { padding: 30px; }
+.field { margin-bottom: 18px; }
+.field label { font-family: 'Anton'; letter-spacing: .12em; font-size: .7rem; display: block; margin-bottom: 7px; color: var(--tone); }
+.field input, .field textarea { width: 100%; border: var(--pen) solid var(--tone); background: var(--soft); padding: 13px 14px; font-family: 'Inter'; font-size: .95rem; color: var(--ink); border-radius: 2px; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 4px 4px 0 var(--gold); border-color: var(--gold); }
+
+/* ============================================================
+   STATUS WINDOW popup — Dark Arcane RPG
+   ============================================================ */
+.sw { position: fixed; inset: 0; z-index: 300; display: none; place-items: center; padding: 5vh 5vw; background: rgba(10,6,20,.88); }
+.sw.open { display: grid; animation: swin .35s var(--ease-comic); }
+@keyframes swin { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:none} }
+.sw-inner { background: linear-gradient(160deg, #0D0A1A 0%, #1A1035 50%, #0D0A1A 100%); border: 3px solid var(--gold); max-width: 640px; width: 100%; position: relative; box-shadow: 0 0 50px rgba(196,136,58,.3), inset 0 0 80px rgba(61,43,107,.25); }
+.sw-inner::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(196,136,58,.3); pointer-events: none; }
+.sw-top { background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); color: #1A0F07; font-family: 'Anton'; letter-spacing: .22em; font-size: .8rem; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+.sw-body { padding: 26px 28px; display: grid; grid-template-columns: 130px 1fr; gap: 22px; }
+.sw-portrait { aspect-ratio: 3/4; border: 2px solid var(--gold); overflow: hidden; position: relative; background: #1A1035; }
+.sw-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.4) contrast(1.1); z-index: 2; }
+.sw-portrait .mph { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Anton'; font-size: 2rem; color: var(--gold); z-index: 1; }
+.sw h3 { font-family: 'Anton'; font-size: 1.4rem; line-height: 1; color: var(--gold-light); }
+.sw .cls { font-family: 'Anton'; letter-spacing: .16em; font-size: .66rem; color: var(--magic-glow); margin: 2px 0 14px; }
+.bar { margin-bottom: 10px; }
+.bar .lb { display: flex; justify-content: space-between; font-family: 'Anton'; font-size: .64rem; letter-spacing: .1em; margin-bottom: 4px; color: rgba(239,227,192,.8); }
+.bar .tr { height: 12px; border: 1px solid rgba(196,136,58,.4); position: relative; background: rgba(0,0,0,.3); }
+.bar .fl { position: absolute; inset: 0; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); }
+.sw-close { background: none; border: none; color: #1A0F07; font-family: 'Anton'; font-size: 1.1rem; cursor: pointer; }
+
+/* ============================================================
+   SFX / TOAST / SECRET
+   ============================================================ */
+.sfx { position: fixed; z-index: 400; pointer-events: none; font-family: 'Bangers'; color: var(--gold-light); -webkit-text-stroke: 2px var(--ink); animation: sfxpop .6s var(--ease-comic) forwards; text-shadow: 3px 3px 0 var(--tone), 5px 5px 0 var(--ink); }
+@keyframes sfxpop { 0%{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0} 30%{transform:translate(-50%,-50%) scale(1.1) rotate(-4deg);opacity:1} 100%{transform:translate(-50%,-130%) scale(1) rotate(-4deg);opacity:0} }
+
+.toast-stack { position: fixed; top: 80px; right: 20px; z-index: 310; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+.toast { min-width: 250px; background: linear-gradient(135deg, #2C1808 0%, #1A0F07 100%); color: var(--paper); border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(196,136,58,.2), 4px 4px 0 var(--ink); padding: 14px 16px; transform: translateX(120%); animation: toastIn .5s var(--ease-comic) forwards; }
+.toast .t-top { font-family: 'Bangers'; font-size: 1.3rem; line-height: .9; display: flex; align-items: center; gap: 8px; color: var(--gold-light); }
+.toast .t-msg { font-family: 'Anton'; letter-spacing: .06em; font-size: .7rem; margin-top: 4px; color: rgba(239,227,192,.8); }
+.toast .t-ico { width: 22px; height: 22px; stroke: var(--gold); stroke-width: 2; fill: none; }
+@keyframes toastIn { to{transform:translateX(0)} }
+.toast.out { animation: toastOut .4s var(--ease-ink) forwards; }
+@keyframes toastOut { to{transform:translateX(120%);opacity:0} }
+
+.secret { position: fixed; inset: 0; z-index: 350; display: none; place-items: center; background: radial-gradient(ellipse at center, #1A1035 0%, #0D0A1A 70%); padding: 6vh 6vw; }
+.secret.blow { display: grid; animation: blow .5s var(--ease-comic); }
+@keyframes blow { 0%{clip-path:circle(0% at 50% 50%)} 100%{clip-path:circle(150% at 50% 50%)} }
+.secret-inner { background: linear-gradient(160deg, #1A1530 0%, #0E0B20 100%); border: var(--pen-bold) solid var(--gold); max-width: 620px; width: 100%; padding: 44px; position: relative; text-align: center; box-shadow: 0 0 70px rgba(196,136,58,.45); }
+.secret .disp { font-size: clamp(2.2rem, 7vw, 4.2rem); color: var(--gold); }
+.secret p { max-width: 46ch; margin: 14px auto 26px; color: var(--tone); }
+.secret-close { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; border: var(--pen) solid var(--gold); background: var(--paper); cursor: pointer; font-family: 'Anton'; font-size: 1.3rem; color: var(--ink); }
+.secret-close:hover { background: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:900px) {
+  .log-foot { display: none; }
+  .stop { padding: 0 10px; font-size: .76rem; }
+}
+@media(max-width:680px) {
+  .topnav { height: auto; flex-wrap: wrap; padding: 10px 4vw; gap: 6px; }
+  .nav-brand { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(196,136,58,.2); padding-bottom: 8px; width: 100%; }
+  .route { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0; }
+  .stop { height: 40px; }
+  .pages { padding-top: 108px; }
+  .id-card-wrap, .guild { grid-template-columns: 1fr; }
+}
+@media(max-width:700px) {
+  #hero { flex-direction: column-reverse; gap: 4vh; padding: 8vh 5vw 7vh; }
+  .hero-portrait { width: min(240px, 55%); transform: rotate(1.5deg); }
+  .hero-left { width: 100%; }
+  h1.hero-title { font-size: clamp(2.8rem, 9vw, 5rem); }
+  h5.hero-title { font-size: clamp(.9rem, 3vw, 1.8rem); }
+  #hero::before { display: none; }
+}
+@media(max-width:520px) {
+  .grim-grid { grid-template-columns: 1fr; }
+  .frame { grid-template-columns: 54px 1fr; } .journey-spine { left: 26px; }
+  .sw-body { grid-template-columns: 1fr; }
+  .idc-body { grid-template-columns: 1fr; }
+  .idc-left { border-right: none; border-bottom: var(--pen) solid var(--ink); flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .idc-photo { width: 120px; }
+  .reader-body, .board, .form-card, .idc-right { padding: 22px; }
+}
+@media(prefers-reduced-motion:reduce) { *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important} html{scroll-behavior:auto} }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ============================================================
+   LOADING / INTRO SCREEN
+   ============================================================ */
+#loadScreen {
+  position: fixed; inset: 0; z-index: 9000;
+  background: linear-gradient(160deg, #0D0A1A 0%, #1A1035 55%, #0D0A1A 100%);
+  display: grid; place-items: center;
+  transition: opacity .75s var(--ease-ink);
+}
+#loadScreen.out { opacity: 0; pointer-events: none; }
+
+.ls-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+.ls-crest {
+  width: 130px; color: var(--gold);
+  opacity: 0;
+  animation: lsCrest 1s var(--ease-comic) .15s forwards;
+  filter: drop-shadow(0 0 28px rgba(196,136,58,.45));
+}
+@keyframes lsCrest {
+  from { opacity: 0; transform: scale(.65) translateY(24px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+.ls-title {
+  font-family: 'Anton'; font-size: 1.4rem; letter-spacing: .55em;
+  color: var(--gold-light);
+  opacity: 0; animation: lsLetters .9s var(--ease-ink) .85s forwards;
+}
+@keyframes lsLetters {
+  from { opacity: 0; letter-spacing: 1em; transform: translateY(8px); }
+  to   { opacity: 1; letter-spacing: .55em; transform: translateY(0); }
+}
+.ls-sub {
+  font-family: 'Bangers'; font-size: .9rem; letter-spacing: .3em;
+  color: rgba(196,136,58,.5);
+  opacity: 0; animation: lsFade .6s var(--ease-ink) 1.3s forwards;
+}
+@keyframes lsFade { from { opacity: 0; } to { opacity: 1; } }
+.ls-bar {
+  width: 200px; height: 2px;
+  background: rgba(196,136,58,.18); overflow: hidden;
+  opacity: 0; animation: lsFade .4s .85s forwards;
+}
+.ls-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  animation: lsLoad 1.3s .85s var(--ease-ink) forwards;
+}
+@keyframes lsLoad { to { width: 100%; } }
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+#scrollProgress {
+  position: fixed; top: var(--nav-h); left: 0;
+  width: 0%; height: 2.5px;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  z-index: 199; pointer-events: none;
+  transition: width .08s linear;
+}
+
+/* ============================================================
+   ACTIVE NAV STATE
+   ============================================================ */
+.stop.active {
+  color: var(--gold-light) !important;
+  border-bottom-color: var(--gold) !important;
+  background: rgba(196,136,58,.13) !important;
+}
+
+/* ============================================================
+   BACK TO TOP BUTTON
+   ============================================================ */
+.back-top {
+  position: fixed; bottom: 26px; right: 26px; z-index: 190;
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, #1A0F07, #2C1808);
+  border: 2px solid var(--gold); color: var(--gold);
+  cursor: pointer; display: grid; place-items: center;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .3s, transform .35s var(--ease-comic), background .18s, color .18s;
+  pointer-events: none;
+}
+.back-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+.back-top:hover { background: var(--gold); color: var(--ink); }
+.back-top svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+
+/* ============================================================
+   TYPEWRITER CURSOR
+   ============================================================ */
+.tw-cursor {
+  color: var(--gold); font-weight: 400;
+  animation: twBlink .75s ease-in-out infinite;
+}
+@keyframes twBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ============================================================
+   IDLE / AMBIENT ANIMATIONS
+   ============================================================ */
+
+/* 1. Floating magic dust particles (JS spawned) */
+.ambient-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold));
+  will-change: transform, opacity;
+  animation: ambFloat var(--dur,7s) ease-in-out var(--del,0s) forwards;
+}
+@keyframes ambFloat {
+  0%   { transform: translate(0,0) scale(1); opacity: 0; }
+  8%   { opacity: var(--op,.2); }
+  45%  { transform: translate(var(--dx1,20px), -45vh) scale(.85); }
+  92%  { opacity: var(--op,.2); }
+  100% { transform: translate(var(--dx2,-10px), -105vh) scale(.15); opacity: 0; }
+}
+
+/* 2. Hero title arcane glow */
+h1.hero-title { position: relative; animation: titleGlow 8s ease-in-out 3s infinite; }
+@keyframes titleGlow {
+  0%, 100% { text-shadow: none; }
+  50%       { text-shadow: 0 0 28px rgba(232,184,75,.5), 0 0 60px rgba(196,136,58,.2); }
+}
+
+/* 3. Portrait ambient glow */
+#hero .portrait { animation: portraitGlow 5s ease-in-out infinite; }
+@keyframes portraitGlow {
+  0%, 100% { box-shadow: inset 0 0 0 2px rgba(196,136,58,.35), 10px 10px 0 var(--tone), 0 0 40px rgba(100,70,30,.14); }
+  50%       { box-shadow: inset 0 0 0 2px rgba(196,136,58,.55), 10px 10px 0 var(--tone), 0 0 80px rgba(196,136,58,.24); }
+}
+
+/* 4. Background crest breathing */
+.bg-crest { animation: crestPulse 8s ease-in-out infinite; }
+@keyframes crestPulse {
+  0%, 100% { opacity: .045; transform: translate(-50%,-50%) scale(1); }
+  50%       { opacity: .068; transform: translate(-50%,-50%) scale(1.02); }
+}
+
+/* 5. Journey spine traveling light */
+.journey-spine { overflow: hidden; }
+.journey-spine::after {
+  content: "";
+  position: absolute;
+  top: -80px; left: 0; right: 0; height: 70px;
+  background: linear-gradient(to bottom, transparent, rgba(255,250,210,.95), transparent);
+  animation: spineLight 5s ease-in-out infinite;
+}
+@keyframes spineLight {
+  0% { top: -80px; } 100% { top: 110%; }
+}
+
+/* 6. Chapter number slow glow */
+.chapter-tag .num { animation: numGlow 4s ease-in-out infinite; }
+@keyframes numGlow {
+  0%, 100% { text-shadow: none; }
+  50%       { text-shadow: 0 0 28px rgba(232,184,75,.45), 0 0 56px rgba(196,136,58,.15); }
+}
+
+/* 7. Orn-line diamond sparkle */
+.orn-line span { animation: ornSpark 3s ease-in-out infinite; }
+@keyframes ornSpark {
+  0%, 100% { opacity: .7; transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.2); text-shadow: 0 0 10px var(--gold-light); }
+}
+
+/* 8. Journey node pulse */
+.node .beat { animation: beatPulse 2.8s ease-in-out infinite; }
+@keyframes beatPulse {
+  0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 2px 2px 0 var(--tone); }
+  50%       { transform: rotate(45deg) scale(1.12); box-shadow: 2px 2px 0 var(--tone), 0 0 16px rgba(196,136,58,.55); }
+}
+
+/* 9. Topnav gold border shimmer line */
+.topnav { overflow: visible; }
+.topnav::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; left: -40%;
+  width: 30%; height: 2.5px;
+  background: linear-gradient(90deg, transparent, rgba(255,245,190,1), transparent);
+  animation: navShimmer 8s ease-in-out 2s infinite;
+  pointer-events: none; z-index: 1;
+}
+@keyframes navShimmer {
+  0% { left: -30%; } 100% { left: 135%; }
+}
+
+/* 10. ID card gold band shimmer */
+.idc-band { position: relative; overflow: hidden; }
+.idc-band::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.3) 50%, transparent 75%);
+  background-size: 300% 100%;
+  animation: bandShimmer 7s ease-in-out 4s infinite;
+  pointer-events: none;
+}
+@keyframes bandShimmer {
+  0%, 100% { background-position: -200% center; }
+  50%       { background-position: 300% center; }
+}
+
+/* 11. Left-edge border shimmer */
+#about::after, #journey::after, #grimoire::after, #guild::after {
+  animation: edgeShimmer 5s ease-in-out infinite;
+}
+@keyframes edgeShimmer {
+  0%, 100% { opacity: .18; } 50% { opacity: .4; }
+}
+
+/* 12. Vol-badge pulse */
+.vol-badge { animation: badgePulse 6s ease-in-out infinite; }
+@keyframes badgePulse {
+  0%, 100% { border-color: var(--gold); box-shadow: none; }
+  50%       { border-color: var(--gold-light); box-shadow: 0 0 10px rgba(232,184,75,.2); }
+}
+
+/* 13. Rank badge glow by rank */
+.rank-badge.rank-S { animation: rankGlowS 2.5s ease-in-out infinite; }
+.rank-badge.rank-A { animation: rankGlowA 3.5s ease-in-out infinite; }
+.rank-badge.rank-B { animation: rankGlowB 4s ease-in-out infinite; }
+@keyframes rankGlowS {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 18px rgba(232,184,75,.7); }
+}
+@keyframes rankGlowA {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 14px rgba(168,48,48,.55); }
+}
+@keyframes rankGlowB {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 12px rgba(107,89,190,.45); }
+}
+
+/* 14. Skill tag hover lift */
+.skill-cat .tag {
+  transition: background .18s, color .18s, transform .22s var(--ease-comic), box-shadow .18s, border-color .18s;
+}
+.skill-cat .tag:hover {
+  background: var(--gold); color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 var(--tone);
+  border-color: var(--gold-light);
+}
+
+/* 15. Grimoire tome glyph spin on hover */
+.tome:hover .glyph {
+  animation: glyphSpin 1.2s var(--ease-comic) forwards;
+}
+@keyframes glyphSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  40%  { transform: rotate(-8deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* 16. Cursor idle — spinning dashed ring */
+@media (pointer: fine) {
+  .cursor-ring.idle {
+    width: 52px; height: 52px;
+    border-style: dashed; border-width: 1px;
+    border-color: rgba(196,136,58,.4);
+    animation: idleSpin 4s linear infinite !important;
+    transition: none !important;
+  }
+}
+@keyframes idleSpin {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+/* 17. Grimoire section — tome cover pulse while idle */
+.grim-grid:not(:hover) .tome:nth-child(odd) {
+  animation: tomeIdle 5s ease-in-out infinite;
+}
+.grim-grid:not(:hover) .tome:nth-child(even) {
+  animation: tomeIdle 5s ease-in-out 1.5s infinite;
+}
+@keyframes tomeIdle {
+  0%, 100% { transform: none; }
+  50%       { transform: translateY(-3px); }
+}
+
+/* 18. Scroll cue enhanced breathing */
+@keyframes bob {
+  0%   { transform: translateY(0) scale(1); opacity: .6; }
+  50%  { transform: translateY(10px) scale(.95); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: .6; }
+}
+
+/* 19. Frame-cap gold shimmer */
+.frame-cap { position: relative; overflow: hidden; }
+.frame-cap::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,.15) 50%, transparent 80%);
+  background-size: 300% 100%;
+  animation: capShimmer 6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes capShimmer {
+  0%, 100% { background-position: -200% center; }
+  50%       { background-position: 300% center; }
+}
+
+/* 20. Back-to-top pulsing ring */
+.back-top.visible {
+  animation: btPulse 3s ease-in-out infinite;
+}
+@keyframes btPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196,136,58,.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(196,136,58,0); }
+}
+
+/* ============================================================
+   BACKGROUND CREST — large watermark guild emblem
+   ============================================================ */
+.bg-crest {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 62vw);
+  aspect-ratio: 200 / 245;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--gold);
+  opacity: .045;
+}
+.bg-crest svg { width: 100%; height: 100%; }
+
+/* Left-edge accent line per section */
+#about::after, #journey::after, #grimoire::after, #guild::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 8%; height: 84%;
+  width: 2.5px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 25%, var(--gold) 75%, transparent);
+  opacity: .18;
+  pointer-events: none;
+}
+
+/* ============================================================
+   HERO DECORATIONS — floating medieval ornaments
+   ============================================================ */
+.hero-deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hd { position: absolute; color: var(--gold); font-family: 'Bangers'; line-height: 1; user-select: none; }
+.hd-1 { top: 8%;  left: 3%;   font-size: 4rem;   opacity: .1;  animation: hdFloat 6s ease-in-out infinite; }
+.hd-2 { bottom: 12%; left: 5%; font-size: 2.5rem; opacity: .08; animation: hdFloat 8s ease-in-out infinite; animation-delay: 2s; }
+.hd-3 { top: 52%; right: 36%; font-size: 1.8rem; opacity: .09; animation: hdFloat 5s ease-in-out infinite; animation-delay: 1s; }
+.hd-4 { top: 22%; right: 2%;  font-size: 3rem;   opacity: .07; animation: hdFloat 7s ease-in-out infinite; animation-delay: 3s; }
+.hd-5 { bottom: 7%; right: 40%; font-size: 2rem;  opacity: .08; animation: hdFloat 9s ease-in-out infinite; animation-delay: 1.5s; }
+.hd-shield {
+  position: absolute; bottom: 5%; left: 48%;
+  width: 90px; opacity: .06;
+  animation: hdFloat 10s ease-in-out infinite; animation-delay: 0.5s;
+}
+.hd-shield svg { width: 100%; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+
+@keyframes hdFloat {
+  0%,100% { transform: translateY(0)   rotate(0deg); }
+  30%      { transform: translateY(-12px) rotate(2deg); }
+  70%      { transform: translateY(7px)  rotate(-1.5deg); }
+}
+
+/* ============================================================
+   CUSTOM CURSOR — ring + dot + particle trail
+   ============================================================ */
+.cursor-ring, .cursor-dot { display: none; }
+.cursor-particle { display: none; }
+
+@media (pointer: fine) {
+  body, a, button, .tome, [data-sfx] { cursor: none; }
+
+  .cursor-ring {
+    display: block;
+    position: fixed; left: 0; top: 0;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(196,136,58,.65);
+    border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .22s var(--ease-comic), height .22s var(--ease-comic),
+                border-color .18s, background .18s, border-width .18s;
+    will-change: left, top;
+  }
+  .cursor-ring.hovered {
+    width: 54px; height: 54px;
+    border-color: var(--gold); border-width: 2px;
+    background: rgba(196,136,58,.07);
+  }
+  .cursor-ring.clicked {
+    width: 22px; height: 22px;
+    border-color: var(--gold-light);
+    background: rgba(232,184,75,.18);
+    transition-duration: .08s;
+  }
+  .cursor-dot {
+    display: block;
+    position: fixed; left: 0; top: 0;
+    width: 5px; height: 5px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 10000;
+    transform: translate(-50%,-50%);
+    will-change: left, top;
+  }
+  .cursor-particle {
+    display: block;
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    background: var(--gold);
+    transform: translate(-50%,-50%);
+    animation: pTrail .65s ease-out forwards;
+  }
+}
+
+@keyframes pTrail {
+  0%   { opacity: .55; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 0;   transform: translate(calc(-50% + var(--px,0px)), calc(-50% + var(--py,-18px))) scale(.1); }
+}
+
+/* ============================================================
+   CV MODAL — inline PDF viewer
+   ============================================================ */
+.cv-modal {
+  position: fixed; inset: 0; z-index: 500;
+  display: none; place-items: center;
+  background: rgba(10,6,20,.93);
+  padding: 4vh 4vw;
+}
+.cv-modal.open { display: grid; animation: fade .3s var(--ease-comic); }
+.cv-inner {
+  width: 100%; max-width: 900px; height: 88vh;
+  background: var(--paper);
+  border: var(--pen-bold) solid var(--gold);
+  box-shadow: 0 0 60px rgba(196,136,58,.35);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.cv-header {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  padding: 11px 22px; flex: none;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Anton'; letter-spacing: .18em; font-size: .8rem; color: #1A0F07;
+}
+.cv-embed { flex: 1; width: 100%; border: none; display: block; }
+.cv-fallback { flex: 1; display: grid; place-items: center; text-align: center; gap: 16px; }
+.cv-fallback p { font-family: 'Anton'; letter-spacing: .1em; font-size: .9rem; color: var(--tone); }
+.cv-close-btn {
+  background: rgba(0,0,0,.12); border: 2px solid var(--ink);
+  font-family: 'Anton'; font-size: .85rem; letter-spacing: .1em;
+  cursor: pointer; padding: 5px 12px; color: var(--ink);
+  transition: background .14s;
+}
+.cv-close-btn:hover { background: var(--ink); color: var(--gold); }
+
+/* CV button — gold outline */
+.btn-cv { --bg: transparent; --fg: var(--gold); border-color: var(--gold); }
+.btn-cv:hover { --bg: var(--gold); --fg: var(--ink); }
+
+/* ============================================================
+   IMAGE STYLING ADDITIONS
+   ============================================================ */
+/* Styling untuk gambar di kartu grid - Mode Full Cover */
+.tome-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.4;
+  transition: transform 0.5s var(--ease-comic), opacity 0.3s ease;
+}
+
+/* Efek saat kartu di-hover: gambar membesar halus dan jadi lebih terang */
+.tome:hover .tome-img {
+  transform: scale(1.08);
+  opacity: 0.95;
+}
+
+/* Memastikan elemen teks (Nomor Tome & Hint OPEN) berada di atas gambar */
+.tome .vno, 
+.tome .open-hint {
+  z-index: 3;
+}
+
+/* Pastikan badge rank juga di atas gambar */
+.rank-badge {
+  z-index: 3;
+}
+
+/* Styling untuk gambar saat modal/reader dibuka */
+.reader-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border: var(--pen-thin) solid var(--gold);
+  border-radius: 4px;
+  margin: 16px 0;
+  box-shadow: 0 0 20px rgba(196,136,58,.15);
+}
