@@ -65,6 +65,23 @@ const PROJECTS = [
   },
   {
     cat: "vision-ml",
+    tag: "Big Data · ML",
+    year: "2026",
+    kind: "Big Data · Time-Series Forecasting",
+    title: "E-Commerce Demand Forecasting (PySpark + LightGBM)",
+    image: "images/bigdata_forecast.png",
+    modalImage: "images/bigdata_comparison.png",
+    fit: "contain",
+    mediaBg: "#ffffff",
+    metrics: ["109.95M Events", "MAE 1.56 (Normal)", "PySpark + LightGBM"],
+    summary: "Product-level daily demand forecasting pipeline processing 109.95M e-commerce events (~13.67 GiB raw CSV) with PySpark & Parquet into a LightGBM forecasting model across 7,552 active products.",
+    detail: "Converted multi-gigabyte REES46 clickstream logs into Snappy-compressed Parquet with Apache PySpark, ran market-demand & Pareto long-tail EDA (Pandas/PyArrow), and engineered lag, rolling, conversion-ratio, relative-price, and momentum features over a 460,672-row daily panel. LightGBM v2 (log1p target) outperformed Naive and 7-Day MA baselines across MAE (1.5568), RMSE (8.4334), and Non-zero MAPE (62.00%) on normal days, with explicit anomaly evaluation of the 7x spike on 17 Nov.",
+    stack: ["Python", "PySpark", "LightGBM", "Parquet", "Pandas", "PyArrow"],
+    link: "https://github.com/reevanzaa/bigdata-ecommerce-demand-forecasting",
+    linkLabel: "View on GitHub"
+  },
+  {
+    cat: "vision-ml",
     tag: "Optimization · GIS",
     year: "2026",
     kind: "Operations Research · Spatial ML",
@@ -122,6 +139,14 @@ const GITHUB_REPOS = [
     updated: "Dec 2026"
   },
   {
+    name: "bigdata-ecommerce-demand-forecasting",
+    url: "https://github.com/reevanzaa/bigdata-ecommerce-demand-forecasting",
+    desc: "Big Data & ML demand forecasting pipeline over 109.95M e-commerce events (~13.67 GiB) using PySpark, Snappy Parquet, Pandas/PyArrow, and LightGBM.",
+    lang: "Jupyter Notebook",
+    tags: ["PySpark", "LightGBM", "Parquet", "Forecasting"],
+    updated: "Dec 2026"
+  },
+  {
     name: "Magang-SPKLU",
     url: "https://github.com/reevanzaa/Magang-SPKLU",
     desc: "Bandung City EV charging station (SPKLU) spatial optimization pipeline using P-Median ILP (PuLP/CBC), OSMnx road graphs, and interactive Folium maps.",
@@ -152,14 +177,6 @@ const GITHUB_REPOS = [
     lang: "Kotlin",
     tags: ["Kotlin", "Android", "Mobile"],
     updated: "Feb 2026"
-  },
-  {
-    name: "Kuliah",
-    url: "https://github.com/reevanzaa/Kuliah",
-    desc: "Collection of computer science coursework, algorithms, and data structure projects implemented in Go.",
-    lang: "Go",
-    tags: ["Go", "Algorithms", "Coursework"],
-    updated: "Jan 2025"
   }
 ];
 
