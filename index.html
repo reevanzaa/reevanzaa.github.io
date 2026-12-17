@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reevanza Abel Desta Arifin — AI Engineer & Mobile Developer</title>
-<meta name="description" content="Reevanza Abel Desta Arifin — AI Engineer & Mobile App Developer. Portfolio of machine learning, computer vision, NLP and mobile development projects.">
-<meta name="keywords" content="AI Engineer, Machine Learning, Computer Vision, NLP, Mobile Developer, Flutter, Android, PyTorch, GAN, Portfolio">
+<title>Reevanza Abel Desta Arifin — AI Engineer | ML, NLP &amp; LLM Applications</title>
+<meta name="description" content="Reevanza Abel Desta Arifin — AI Engineer specializing in Machine Learning, NLP, LLM Applications (RAG, MCP, vLLM), and Medical Computer Vision. Final-year Informatics student at Telkom University.">
+<meta name="keywords" content="AI Engineer, Machine Learning, NLP, LLM, RAG, MCP, FastAPI, PyTorch, TensorFlow, IndoBERT, Pix2Pix cGAN, Telkom University, Portfolio">
 <meta name="author" content="Reevanza Abel Desta Arifin">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Reevanza Abel Desta Arifin — Portfolio">
-<meta property="og:description" content="AI Engineer & Mobile App Developer specializing in ML, Computer Vision, and Mobile Development. Based in Bandung, Indonesia.">
+<meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Reevanza Abel Desta Arifin — AI Engineer Portfolio">
+<meta property="og:description" content="AI Engineer specializing in Machine Learning, NLP, LLM Applications (RAG, MCP, vLLM), and Computer Vision. Based in Bandung, Indonesia.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="foto.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Reevanza Abel Desta Arifin — Portfolio">
-<meta name="twitter:description" content="AI Engineer & Mobile App Developer — ML, Computer Vision & Mobile Dev portfolio.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reevanza Abel Desta Arifin — AI Engineer">
+<meta name="twitter:description" content="Machine Learning, NLP & LLM Applications portfolio — Bandung, Indonesia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%236b93ff'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
-  /* Apply saved theme before paint to avoid a flash */
-  try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+  /* Apply saved theme before paint to avoid flash */
+  try {
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -45,6 +48,7 @@
       <a href="#about" data-section="about">About</a>
       <a href="#experience" data-section="experience">Experience</a>
       <a href="#projects" data-section="projects">Projects</a>
+      <a href="#github" data-section="github">GitHub</a>
       <a href="#contact" data-section="contact">Contact</a>
     </nav>
 
@@ -64,6 +68,7 @@
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#github">GitHub</a>
     <a href="#contact">Contact</a>
     <button class="btn btn-primary" data-open-cv>View Resume</button>
   </div>
@@ -82,7 +87,7 @@
     <div class="container hero-inner">
       <div class="hero-copy">
         <span class="pill load-in" style="--d:0">
-          <span class="pulse"></span>Open to internships &amp; collaborations
+          <span class="pulse"></span>Seeking AI Engineer roles &amp; collaborations
         </span>
 
         <h1 class="hero-title">
@@ -91,61 +96,79 @@
         </h1>
 
         <p class="hero-role load-in" style="--d:3">
-          <span class="role-prefix">I'm an</span>
+          <span class="role-prefix">AI Engineer ·</span>
           <span class="role-rotator" id="roleRotator" aria-live="polite">
-            <span class="role is-active">AI Engineer</span>
-            <span class="role">Mobile Developer</span>
-            <span class="role">ML Researcher</span>
+            <span class="role is-active">LLM &amp; RAG Applications</span>
+            <span class="role">NLP &amp; Speech Systems</span>
+            <span class="role">Medical Computer Vision</span>
           </span>
         </p>
 
         <p class="hero-lead load-in" style="--d:4">
-          Informatics undergraduate at Telkom University focused on machine learning, computer vision and NLP —
-          and on turning that work into intuitive, reliable mobile products.
+          Final-year Informatics student at <strong>Telkom University</strong> (graduating 2027) focused on machine learning,
+          NLP, and LLM applications — experienced across the full model workflow, from data preparation and training to deploying models into usable applications.
         </p>
 
-        <div class="hero-cta load-in" style="--d:5">
-          <a href="#projects" class="btn btn-primary magnetic">
-            View projects
-            <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <button class="btn btn-ghost magnetic" data-open-cv>
-            <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-            Resume
-          </button>
-        </div>
-
-        <div class="hero-social load-in" style="--d:6">
-          <a href="https://github.com/reevanza" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/reevanzaa/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M16 16v-3a2.5 2.5 0 0 0-4-2"/></svg>
-          </a>
-          <a href="mailto:exsnois@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          </a>
-          <span class="divider"></span>
-          <span class="location">
+        <div class="hero-meta load-in" style="--d:4.5">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            GPA 3.74 / 4.00
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            ICoAILO 2026 Paper
+          </span>
+          <span class="meta-chip">
             <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
             Bandung, Indonesia
           </span>
         </div>
+
+        <div class="hero-cta load-in" style="--d:5">
+          <a href="#projects" class="btn btn-primary magnetic">
+            Explore projects
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-ghost magnetic" data-open-cv>
+            <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            View Resume
+          </button>
+          <a href="#github" class="btn btn-subtle magnetic">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            Repositories
+          </a>
+        </div>
+
+        <div class="hero-social load-in" style="--d:6">
+          <a href="https://github.com/reevanzaa" target="_blank" rel="noopener" aria-label="GitHub — reevanzaa" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/reevanzaa/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M16 16v-3a2.5 2.5 0 0 0-4-2"/></svg>
+          </a>
+          <a href="mailto:reevanzaa@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <span class="divider"></span>
+          <a href="mailto:reevanzaa@gmail.com" class="hero-email">reevanzaa@gmail.com</a>
+        </div>
       </div>
 
       <figure class="hero-portrait load-in" style="--d:3">
+        <div class="portrait-glow" aria-hidden="true"></div>
         <div class="portrait-frame" id="portrait">
           <img src="foto.jpg" alt="Portrait of Reevanza Abel Desta Arifin" fetchpriority="high">
+          <div class="portrait-vignette" aria-hidden="true"></div>
           <div class="portrait-shine" aria-hidden="true"></div>
         </div>
         <figcaption class="portrait-card float-card">
           <span class="fc-icon">
             <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg>
           </span>
-          <span><b>Focus</b><small>ML · CV · NLP · Mobile</small></span>
+          <span><b>Core Focus</b><small>LLM · RAG · NLP · CV</small></span>
         </figcaption>
         <div class="portrait-badge float-card float-alt" aria-hidden="true">
-          <b data-count="7">0</b><small>projects<br>shipped</small>
+          <b data-count="7">0</b><small>featured<br>projects</small>
         </div>
       </figure>
     </div>
@@ -158,8 +181,8 @@
   <!-- ================= TECH MARQUEE ================= -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>PyTorch</span><span>Computer Vision</span><span>GANs</span><span>NLP</span><span>vLLM</span><span>Kotlin</span><span>Jetpack Compose</span><span>Flutter</span><span>Python</span><span>Laravel</span><span>OpenCV</span><span>GeoPandas</span>
-      <span>PyTorch</span><span>Computer Vision</span><span>GANs</span><span>NLP</span><span>vLLM</span><span>Kotlin</span><span>Jetpack Compose</span><span>Flutter</span><span>Python</span><span>Laravel</span><span>OpenCV</span><span>GeoPandas</span>
+      <span>PyTorch</span><span>TensorFlow</span><span>Hugging Face</span><span>vLLM</span><span>RAG</span><span>MCP</span><span>FastAPI</span><span>Pydantic</span><span>IndoBERT</span><span>Pix2Pix cGAN</span><span>SQLite</span><span>Pytest</span><span>OpenCV</span><span>PuLP</span><span>Gradio</span><span>Kotlin</span><span>Python</span><span>SQL</span><span>Go</span>
+      <span>PyTorch</span><span>TensorFlow</span><span>Hugging Face</span><span>vLLM</span><span>RAG</span><span>MCP</span><span>FastAPI</span><span>Pydantic</span><span>IndoBERT</span><span>Pix2Pix cGAN</span><span>SQLite</span><span>Pytest</span><span>OpenCV</span><span>PuLP</span><span>Gradio</span><span>Kotlin</span><span>Python</span><span>SQL</span><span>Go</span>
     </div>
   </div>
 
@@ -168,56 +191,93 @@
     <div class="container">
       <header class="section-head reveal">
         <span class="eyebrow">01 — About</span>
-        <h2>Building intelligent systems<br><span class="muted">that people actually use.</span></h2>
+        <h2>Engineering AI systems<br><span class="muted">from research to production.</span></h2>
       </header>
 
       <div class="about-grid">
         <div class="about-text reveal">
           <p>
-            I'm an Informatics student at <strong>Telkom University, Bandung</strong>, working where machine learning meets product.
-            My research covers medical image synthesis with conditional GANs, LLM-based question generation and Indonesian NLP.
+            I'm a final-year Informatics student at <strong>Telkom University, Bandung</strong> (expected graduation 2027),
+            building end-to-end machine learning, NLP, and LLM applications. My work bridges rigorous experimentation with practical deployment —
+            from curating patient-grouped medical datasets and fine-tuning Indonesian language models to shipping FastAPI services, MCP tools, and cross-platform apps.
           </p>
           <p>
-            On the engineering side I build Android and Flutter apps with clean, layered architectures — from authentication flows
-            to on-device experiences — and I enjoy documenting systems so others can build on them.
+            Beyond research and internships at <strong>HUMIC</strong> and Telkom University, I served as <strong>Vice Head of the Data Science &amp; Intelligent Systems Division</strong>
+            at HIMA Informatika, coordinating nine members across division programs and technical initiatives.
           </p>
+
+          <div class="edu-card reveal" style="--rd:1">
+            <div class="edu-top">
+              <div>
+                <span class="edu-label">Education &amp; Publication</span>
+                <h3>Telkom University · Bachelor of Informatics</h3>
+              </div>
+              <span class="edu-gpa">GPA 3.74 / 4.00</span>
+            </div>
+            <p class="edu-desc">
+              Sep 2023 – Expected 2027 · Final project paper on <strong>lung adenocarcinoma cytology image synthesis with Pix2Pix cGAN (ICoAILO 2026)</strong>, using patient-grouped splitting to prevent data leakage.
+            </p>
+          </div>
 
           <div class="stats">
             <div class="stat reveal" style="--rd:0">
               <b><span data-count="1000">0</span>+</b>
-              <small>LLM-generated questions in one month</small>
+              <small>vLLM questions generated in 1 mo (~90% acc.)</small>
             </div>
             <div class="stat reveal" style="--rd:1">
-              <b>~<span data-count="90">0</span>%</b>
-              <small>Generation accuracy</small>
+              <b><span data-count="94.92" data-decimals="2">0</span>%</b>
+              <small>Weighted F1 on Indonesian POS tagging</small>
             </div>
             <div class="stat reveal" style="--rd:2">
-              <b><span data-count="94.92" data-decimals="2">0</span>%</b>
-              <small>Weighted F1 on POS tagging</small>
+              <b><span data-count="92.74" data-decimals="2">0</span>%</b>
+              <small>Weighted F1 on MindCare IndoBERT</small>
             </div>
             <div class="stat reveal" style="--rd:3">
-              <b><span data-count="18264">0</span></b>
-              <small>Histopathology patches trained</small>
+              <b><span data-count="3808">0</span></b>
+              <small>Paired 512×512 cytology masks &amp; images</small>
             </div>
           </div>
         </div>
 
         <div class="skills reveal">
           <div class="skill-group">
-            <h3><span class="sg-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>Languages</h3>
-            <div class="chips"><span>Python</span><span>Kotlin</span><span>Dart</span><span>Java</span></div>
+            <h3>
+              <span class="sg-icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>
+              LLM &amp; Backend
+            </h3>
+            <div class="chips">
+              <span>RAG</span><span>LLM APIs</span><span>FastAPI</span><span>Pydantic</span><span>MCP</span><span>SQLite</span><span>Pytest</span>
+            </div>
           </div>
+
           <div class="skill-group">
-            <h3><span class="sg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>AI / Machine Learning</h3>
-            <div class="chips"><span>PyTorch</span><span>Deep Learning</span><span>Computer Vision</span><span>GANs</span><span>Pix2Pix</span><span>NLP</span><span>Image Segmentation</span><span>vLLM</span></div>
+            <h3>
+              <span class="sg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
+              ML &amp; Data
+            </h3>
+            <div class="chips">
+              <span>PyTorch</span><span>TensorFlow</span><span>Hugging Face Transformers</span><span>scikit-learn</span><span>LightGBM</span><span>pandas</span><span>NumPy</span><span>OpenCV</span><span>SHAP</span>
+            </div>
           </div>
+
           <div class="skill-group">
-            <h3><span class="sg-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>Mobile</h3>
-            <div class="chips"><span>Android</span><span>Flutter</span><span>Jetpack Compose</span><span>REST API</span></div>
+            <h3>
+              <span class="sg-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+              Languages
+            </h3>
+            <div class="chips">
+              <span>Python</span><span>SQL</span><span>Kotlin</span><span>Java</span><span>C++</span><span>Go</span>
+            </div>
           </div>
+
           <div class="skill-group">
-            <h3><span class="sg-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>Tools &amp; Frameworks</h3>
-            <div class="chips"><span>Git</span><span>Laravel</span><span>Google Colab</span><span>Jupyter</span><span>Draw.io</span><span>PlantUML</span></div>
+            <h3>
+              <span class="sg-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+              Tools &amp; Visualization
+            </h3>
+            <div class="chips">
+              <span>Git</span><span>Jupyter</span><span>Gradio</span><span>vLLM</span><span>PuLP</span><span>SciPy</span><span>NetworkX</span><span>Folium</span><span>Matplotlib</span><span>Seaborn</span>
+            </div>
           </div>
         </div>
       </div>
@@ -228,60 +288,89 @@
   <section class="section section-alt" id="experience">
     <div class="container">
       <header class="section-head reveal">
-        <span class="eyebrow">02 — Experience</span>
-        <h2>Where I've been<br><span class="muted">and what I've built.</span></h2>
+        <span class="eyebrow">02 — Experience &amp; Leadership</span>
+        <h2>Where I've contributed<br><span class="muted">and what I've shipped.</span></h2>
       </header>
 
       <ol class="timeline" id="timeline">
         <li class="tl-progress" aria-hidden="true"><span id="tlFill"></span></li>
 
         <li class="tl-item reveal">
-          <div class="tl-date">2025 — 2026</div>
+          <div class="tl-date">Oct 2026 — Dec 2026</div>
           <div class="tl-card">
-            <h3>Research Intern — LLM Problem Generator</h3>
-            <div class="tl-org">Large Language Models · vLLM</div>
-            <p>Built an automatic problem generator on vLLM, producing 1,000+ questions with ~90% accuracy in one month. Worked with a research supervisor to iterate on the pipeline, improving model performance by up to 40%.</p>
-            <div class="chips sm"><span>vLLM</span><span>LLM</span><span>NLP</span></div>
+            <div class="tl-head">
+              <h3>Data Scientist Leader (Intern) — Mental Health Speech Data</h3>
+              <span class="tl-badge tl-badge-lead">Leadership · Intern</span>
+            </div>
+            <div class="tl-org">HUMIC (Human Centric Engineering), Telkom University · Bandung</div>
+            <ul class="tl-points">
+              <li>Leading a <strong>five-person team</strong> on a mental-health research project analyzing counseling voice recordings (<strong>41+ recordings</strong> and growing).</li>
+              <li>Building the end-to-end preprocessing stage that converts raw voice recordings into amplitude signals and clean text transcripts.</li>
+            </ul>
+            <div class="chips sm"><span>Speech Processing</span><span>Transcription</span><span>Signal Analysis</span><span>Team Lead</span></div>
           </div>
         </li>
 
         <li class="tl-item reveal">
-          <div class="tl-date">2025</div>
+          <div class="tl-date">Jul 2026 — Aug 2026</div>
           <div class="tl-card">
-            <h3>Research — Histopathology Image Synthesis</h3>
-            <div class="tl-org">Faculty of Informatics · Telkom University</div>
-            <p>Lung cancer histopathology synthesis (ADC &amp; SCC) using a Pix2Pix cGAN (U-Net + PatchGAN), evaluated with FID, SSIM, PSNR and IS.</p>
-            <div class="chips sm"><span>PyTorch</span><span>cGAN</span><span>Pix2Pix</span><span>Medical Imaging</span></div>
-          </div>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-date">2025</div>
-          <div class="tl-card">
-            <h3>Intern — EV Charging Station Optimization</h3>
-            <div class="tl-org">Spatial Data · Bandung City</div>
-            <p>Built a spatial data pipeline for optimal EV charging station (SPKLU) placement with a P-Median model: road network, candidate sites, demand points and ground-truth validation.</p>
-            <div class="chips sm"><span>Python</span><span>Geospatial</span><span>P-Median</span></div>
-          </div>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-date">2024</div>
-          <div class="tl-card">
-            <h3>Lab Assistant — Object-Oriented Programming</h3>
-            <div class="tl-org">Teaching Assistant · 15 Modules</div>
-            <p>Assisted OOP lab sessions across 15 modules, graded assignments and prepared semester reports with 100% attendance.</p>
-            <div class="chips sm"><span>Java</span><span>OOP</span><span>Teaching</span></div>
-          </div>
-        </li>
-
-        <li class="tl-item reveal">
-          <div class="tl-date">2023</div>
-          <div class="tl-card">
-            <h3>B.Sc. Informatics</h3>
+            <div class="tl-head">
+              <h3>Optimization Intern — EV Charging Station Location (SPKLU)</h3>
+              <span class="tl-badge">Internship</span>
+            </div>
             <div class="tl-org">Telkom University · Bandung</div>
-            <p>Built strong foundations in Java and Python, algorithms, data structures and core computer science.</p>
-            <div class="chips sm"><span>Java</span><span>Python</span><span>Algorithms</span><span>Data Structures</span></div>
+            <ul class="tl-points">
+              <li>Evaluated <strong>1,550 location configurations</strong> using a P-Median ILP model across <strong>151 demand points</strong> and <strong>272 candidate sites</strong>.</li>
+              <li>Selected <strong>21 optimal sites</strong> from 1,460 optimal solutions (avg. distance <strong>1.708 km</strong>); validated assignments, facility counts, and monotonicity.</li>
+            </ul>
+            <div class="chips sm"><span>P-Median</span><span>PuLP</span><span>NetworkX</span><span>Folium</span><span>Geospatial</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item reveal">
+          <div class="tl-date">Feb 2026 — Jun 2026</div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <h3>Teaching Assistant — Object-Oriented Programming</h3>
+              <span class="tl-badge tl-badge-teach">Teaching</span>
+            </div>
+            <div class="tl-org">Telkom University · Bandung</div>
+            <ul class="tl-points">
+              <li>Led <strong>three laboratory classes</strong>, mentoring undergraduate students on OOP architecture, assignments, and debugging.</li>
+              <li>Managed lab schedules, grading rubrics, and end-of-semester academic reports.</li>
+            </ul>
+            <div class="chips sm"><span>Java</span><span>OOP</span><span>Mentoring</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item reveal">
+          <div class="tl-date">Dec 2025 — Feb 2026</div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <h3>Research Intern — Large Language Models</h3>
+              <span class="tl-badge tl-badge-res">Research</span>
+            </div>
+            <div class="tl-org">Telkom University · Bandung</div>
+            <ul class="tl-points">
+              <li>Built a <strong>vLLM-based problem generator</strong> producing <strong>1,000+ practice questions</strong> in one month at <strong>~90% accuracy</strong>.</li>
+              <li>Iteratively refined prompt templates and inference parameters with a faculty supervisor to maximize output consistency.</li>
+            </ul>
+            <div class="chips sm"><span>vLLM</span><span>LLMs</span><span>Prompt Engineering</span><span>NLP</span></div>
+          </div>
+        </li>
+
+        <li class="tl-item reveal">
+          <div class="tl-date">Jun 2025 — Jan 2026</div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <h3>Vice Head, Data Science &amp; Intelligent Systems Division</h3>
+              <span class="tl-badge tl-badge-lead">Leadership</span>
+            </div>
+            <div class="tl-org">HIMA Informatika, Telkom University · Bandung</div>
+            <ul class="tl-points">
+              <li>Coordinated <strong>nine division members</strong> in strategic planning, task delegation, and evaluation of data science &amp; AI programs.</li>
+            </ul>
+            <div class="chips sm"><span>Leadership</span><span>Data Science</span><span>Program Management</span></div>
           </div>
         </li>
       </ol>
@@ -294,14 +383,14 @@
       <header class="section-head section-head-row reveal">
         <div>
           <span class="eyebrow">03 — Selected Work</span>
-          <h2>Projects</h2>
+          <h2>Featured Projects</h2>
         </div>
         <div class="filters" role="tablist" aria-label="Filter projects" id="filters">
           <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
           <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter" data-filter="ai" role="tab" aria-selected="false">AI / ML</button>
-          <button class="filter" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
-          <button class="filter" data-filter="other" role="tab" aria-selected="false">Other</button>
+          <button class="filter" data-filter="llm-nlp" role="tab" aria-selected="false">LLM &amp; NLP</button>
+          <button class="filter" data-filter="vision-ml" role="tab" aria-selected="false">Vision &amp; ML</button>
+          <button class="filter" data-filter="systems" role="tab" aria-selected="false">Systems</button>
         </div>
       </header>
 
@@ -309,24 +398,56 @@
     </div>
   </section>
 
+  <!-- ================= GITHUB REPOSITORIES ================= -->
+  <section class="section section-alt" id="github">
+    <div class="container">
+      <header class="section-head section-head-row reveal">
+        <div>
+          <span class="eyebrow">04 — Open Source &amp; Code</span>
+          <h2>GitHub Repositories</h2>
+          <p class="section-sub">Selected public repositories from <a href="https://github.com/reevanzaa" target="_blank" rel="noopener" class="inline-link">@reevanzaa</a> — covering LLM tooling, spatial optimization, computer vision, and mobile engineering.</p>
+        </div>
+        <div class="gh-header-actions">
+          <span class="gh-pill" id="ghStatsPill">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            <span id="ghRepoCount">14 public repos</span>
+          </span>
+          <a href="https://github.com/reevanzaa?tab=repositories" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">
+            All repositories
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="repo-grid" id="repoGrid"></div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
-  <section class="section section-alt" id="contact">
+  <section class="section" id="contact">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-info reveal">
-          <span class="eyebrow">04 — Contact</span>
+          <span class="eyebrow">05 — Contact</span>
           <h2>Let's work<br><span class="muted">together.</span></h2>
-          <p>Have a project, research collaboration or internship opportunity in mind? I usually reply within a day or two.</p>
+          <p>Looking for an AI Engineer intern, full-time ML/LLM builder, or research collaborator? I usually respond within a day.</p>
 
-          <a href="mailto:exsnois@gmail.com" class="email-link">
-            exsnois@gmail.com
-            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
+          <div class="email-row">
+            <a href="mailto:reevanzaa@gmail.com" class="email-link">
+              reevanzaa@gmail.com
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address" title="Copy email">
+              <svg class="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
 
           <ul class="contact-list">
             <li>
               <span class="cl-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.5 1.3a12 12 0 0 0-6 0C7 2.3 6 2.6 6 2.6a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.5 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
-              <div><small>GitHub</small><a href="https://github.com/reevanza" target="_blank" rel="noopener">github.com/reevanza</a></div>
+              <div><small>GitHub</small><a href="https://github.com/reevanzaa" target="_blank" rel="noopener">github.com/reevanzaa</a></div>
             </li>
             <li>
               <span class="cl-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M16 16v-3a2.5 2.5 0 0 0-4-2"/></svg></span>
@@ -365,10 +486,14 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <span>© <span id="year">2026</span> Reevanza Abel Desta Arifin</span>
-    <a href="#top" class="to-top">Back to top
-      <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </a>
+    <span>© <span id="year">2026</span> Reevanza Abel Desta Arifin · AI Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/reevanzaa" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/reevanzaa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top" class="to-top">Back to top
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
   </div>
 </footer>
 
@@ -390,7 +515,10 @@
     <div class="cv-head">
       <span>Resume — Reevanza Abel Desta Arifin</span>
       <div class="cv-actions">
-        <a class="btn btn-sm btn-ghost" href="CV_Reevanza_Abel_Desta_Arifin.pdf" download>
+        <a class="btn btn-sm btn-ghost" href="CV_Reevanza_Abel_Desta_Arifin.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>Open PDF
+        </a>
+        <a class="btn btn-sm btn-primary" href="CV_Reevanza_Abel_Desta_Arifin.pdf" download>
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download
         </a>
         <button class="icon-btn" data-close aria-label="Close resume">
@@ -398,12 +526,7 @@
         </button>
       </div>
     </div>
-    <object class="cv-embed" data="CV_Reevanza_Abel_Desta_Arifin.pdf" type="application/pdf">
-      <div class="cv-fallback">
-        <p>Your browser can't display the PDF inline.</p>
-        <a class="btn btn-primary" href="CV_Reevanza_Abel_Desta_Arifin.pdf" download>Download resume</a>
-      </div>
-    </object>
+    <div class="cv-embed-wrap" id="cvEmbedWrap"></div>
   </div>
 </div>
 
