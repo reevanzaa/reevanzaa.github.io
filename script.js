@@ -353,10 +353,10 @@ const cvModal = $('#cvModal');
 const cvEmbedWrap = $('#cvEmbedWrap');
 function mountCv() {
   if (!cvEmbedWrap || cvEmbedWrap.childElementCount) return;
-  cvEmbedWrap.innerHTML = `<object class="cv-embed" data="CV_Reevanza_Abel_Desta_Arifin.pdf" type="application/pdf">
+  cvEmbedWrap.innerHTML = `<object class="cv-embed" data="CV_Reevanza_Abel_Desta_Arifin.pdf?v=2" type="application/pdf">
     <div class="cv-fallback">
       <p>Your browser can't display the PDF inline.</p>
-      <a class="btn btn-primary" href="CV_Reevanza_Abel_Desta_Arifin.pdf" download>Download resume</a>
+      <a class="btn btn-primary" href="CV_Reevanza_Abel_Desta_Arifin.pdf?v=2" download="CV_Reevanza_Abel_Desta_Arifin.pdf">Download resume</a>
     </div>
   </object>`;
 }
