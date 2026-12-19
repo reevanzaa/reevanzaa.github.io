@@ -108,8 +108,8 @@ const PROJECTS = [
     summary: "High-throughput vLLM inference pipeline for automated practice question generation, producing 1,000+ validated questions in one month at ~90% accuracy.",
     detail: "Designed structured prompt workflows, decoding configurations, and validation loops in collaboration with a Telkom University faculty supervisor to improve generation consistency and scale domain-specific educational datasets.",
     stack: ["vLLM", "LLM APIs", "Python", "Prompt Engineering", "NLP"],
-    link: "https://github.com/multiagent-system-tutor/tutoring-flow",
-    linkLabel: "View on GitHub"
+    link: "",
+    linkLabel: ""
   },
   {
     cat: "systems",
@@ -344,7 +344,7 @@ function openProject(i) {
       <p>${esc(p.detail)}</p>
       <h4>Tech Stack</h4>
       <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      <div class="modal-actions">${link}</div>
+      ${link ? `<div class="modal-actions">${link}</div>` : ''}
     </div>`;
   openModal(projectModal);
 }
