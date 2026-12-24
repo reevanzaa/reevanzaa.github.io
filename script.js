@@ -5,96 +5,126 @@
 const PROJECTS = [
   {
     cat: "llm-nlp",
+    flagship: "Flagship 1",
     tag: "LLM · RAG · MCP",
     year: "2026",
     kind: "LLM Applications · Backend",
-    title: "UMKM AI — RAG-Powered Bookkeeping & Financial Q&A Assistant",
+    role: "Sole AI & Backend Engineer",
+    title: "UMKM AI — Database-Grounded Financial Assistant",
     image: "images/umkm_ai_real.png",
     fit: "contain-flush",
     mediaBg: "#f1f5f9",
-    metrics: ["FastAPI + MCP", "Pydantic Validation", "SQL-Grounded RAG"],
-    summary: "Natural-language bookkeeping assistant extracting transactions into validated Pydantic schemas and persisting them to SQLite, paired with a grounded RAG + SQL financial Q&A workflow.",
-    detail: "Implements text normalization, completeness checks, and relative date resolution before persisting entries to SQLite. Combines knowledge-base retrieval with exact SQL transaction summaries for hallucination-free financial reports; exposed via FastAPI (date-filtered history) and MCP tools (catat_transaksi, laporan, riwayat, daftar_usaha), verified end-to-end with a Pytest suite.",
-    stack: ["Python", "FastAPI", "Pydantic", "SQLite", "LLM API", "MCP", "Pytest"],
+    metrics: ["SQL-Grounded Totals", "4 MCP Tools", "Pytest Verified"],
+    summary: "Natural-language bookkeeping assistant extracting informal Indonesian transactions into validated Pydantic schemas persisted to SQLite, paired with hybrid KB RAG + exact SQL Q&A via FastAPI & MCP.",
+    detail: "Prevents LLM arithmetic and relative-date drift with a strict Pydantic schema gate on writes (text normalization, completeness checks, relative date resolution such as 'kemarin' → ISO, splitting valid vs rejected items with reasons). On reads, exact SQLite aggregation supplies totals, cashflow delta, and top-5 products while KB RAG grounds bookkeeping advice — exposed via FastAPI REST endpoints and 4 MCP tools (catat_transaksi, laporan, riwayat, daftar_usaha) verified by a modular Pytest suite.",
+    stack: ["Python", "FastAPI", "Pydantic", "SQLite", "LLM API", "RAG", "MCP", "Pytest"],
     link: "https://github.com/reevanzaa/UMKM-AI",
     linkLabel: "View on GitHub"
   },
   {
-    cat: "vision-ml",
-    tag: "ICoAILO 2026",
+    cat: "llm-nlp",
+    flagship: "Flagship 2",
+    tag: "NLP · XAI · Android",
     year: "2026",
-    kind: "Computer Vision · Medical AI",
-    title: "Lung Cytology Image Synthesis with Pix2Pix cGAN",
+    kind: "NLP, XAI & Android · PT Dutormasi Membangun Indonesia",
+    role: "Project Manager · ML/DL Engineer · NLP & XAI · Mobile Developer",
+    title: "MindCare — Explainable Mental Health App",
+    image: "images/mindcare.png",
+    metrics: ["0.788 Macro F1", "86.95% Accuracy", "19 / 19 UAT", "HKI No. 001392775"],
+    summary: "Explainable Indonesian mental-health screening Android app classifying text & voice (Whisper Small) for Stress, Depression & Anxiety with IndoBERT + word-level LIME highlights.",
+    detail: "Selected IndoBERT as best across 3 model families and 45+ training configurations (IndoBERT 0.788 macro F1 vs MultiscaleCNN 0.760 and LR+GloVe 0.676), reaching 86.95% accuracy and passing 19/19 UAT cases. Built with Kotlin & Jetpack Compose backed by FastAPI, PostgreSQL & JWT, featuring word-level LIME explanations, a 7-day trend dashboard, session history, and check-in notifications. Registered under Surat Pencatatan Ciptaan (HKI) No. 001392775 (Program Komputer, Universitas Telkom).",
+    note: "Early-screening aid, not a medical diagnosis. Group project of 7 (Computing Project, Telkom University · Partner: PT Dutormasi Membangun Indonesia). Team: Reevanza Abel D.A. (PM), Jian Hazel Sitorus, Mikhael Restu Mahardhika, Naufal Arrafi Revanza, Maulida Helyati, Faiz Elfahad Kurniawan, Mohammad Aditya Wiraprana.",
+    stack: ["Kotlin", "Jetpack Compose", "FastAPI", "PyTorch", "IndoBERT", "LIME", "Whisper Small", "PostgreSQL", "JWT"],
+    link: "https://github.com/Mental-Health-Classifier/Frontend-Mobile",
+    linkLabel: "View on GitHub",
+    secondaryLink: "https://drive.google.com/file/d/1FvydHJGWrss0AfaA_4y6JslsxTX2QW4Y/view?usp=sharing",
+    secondaryLinkLabel: "View Showcase"
+  },
+  {
+    cat: "llm-nlp",
+    flagship: "Flagship 3",
+    tag: "NLP · PyTorch",
+    year: "2026",
+    kind: "Sequence Labeling · Ablation Study",
+    role: "NLP Researcher & Builder",
+    title: "Indonesian POS Tagger (LFF-POS)",
+    image: "images/lff_pos.jpg",
+    metrics: ["94.92% Weighted F1", "81.80% OOV F1", "10,030 Sentences · 24 Tags"],
+    summary: "From-scratch PyTorch reimplementation of Linguistic Feature Fusion (BiLSTM + Self-Attention) across 10,030 Indonesian sentences and 24 POS tags, with an 8-config ablation and live Gradio demo.",
+    detail: "Addresses sharp OOV degradation on morphologically rich Indonesian prefix/suffix patterns (me-, -kan, -an) by fusing word, character, affix, and contextual positional features into a BiLSTM encoder with self-attention. Conducted an 8-configuration ablation study to isolate OOV lift, achieving 94.92% overall weighted F1 and 81.80% OOV weighted F1 with an interactive Gradio tagging UI.",
+    stack: ["Python", "PyTorch", "BiLSTM", "Self-Attention", "Gradio"],
+    link: "https://colab.research.google.com/drive/159MpuW_jYrbfWefuY0QPIm-BUrVQBkAH?usp=sharing",
+    linkLabel: "Colab Notebook"
+  },
+  {
+    cat: "vision-ml",
+    tag: "ICoAILO 2026 · 1st Author",
+    year: "2026",
+    kind: "Medical Computer Vision · Research",
+    role: "1st Author · ML Researcher (Telkom Univ · ITB · UNISBA · RS Paru Rotinsulu)",
+    title: "Lung Cytology Synthesis with Pix2Pix cGAN",
     image: "images/lung_cytology_real.png",
     fit: "contain",
     mediaBg: "#ffffff",
-    metrics: ["3,808 Paired Images", "87 Patient Groups", "3-Seed Eval"],
-    summary: "Conditional GAN synthesis of lung adenocarcinoma cytology images from nucleus segmentation masks for medical education, using patient-grouped splitting to prevent data leakage.",
-    detail: "Prepared 3,808 paired 512×512 nucleus masks and cytology images across 87 patient groups covering both H&E and PAP staining. Trained Pix2Pix (U-Net generator + PatchGAN discriminator) over three random seeds and evaluated image fidelity and structure with FID, SSIM, PSNR, and LPIPS.",
-    stack: ["Python", "TensorFlow", "Pix2Pix cGAN", "U-Net", "PatchGAN", "Computer Vision"],
+    metrics: ["3,808 Paired Images", "87 Patient Groups", "H&E 0.4491 / PAP 0.5484 SSIM"],
+    summary: "1st-author ICoAILO 2026 manuscript (completed, pending upload) synthesizing lung adenocarcinoma cytology images from nucleus masks using leakage-free patient-grouped splits.",
+    detail: "Built 3,808 paired 512×512 adenocarcinoma nucleus masks & H&E/PAP crops across 87 patient groups (61/13/13 patient-grouped split, 0 hash overlap) and trained U-Net + 70×70 PatchGAN over 3 seeds (17, 42, 2026; val-L1 selection). Frozen-test mean ± SD — H&E (n=320): FID 234.71 ± 6.67, SSIM 0.4491 ± 0.0091, PSNR 14.84 ± 0.19 dB, LPIPS 0.3669 ± 0.0074; PAP (n=292): FID 224.87 ± 45.87, SSIM 0.5484 ± 0.0079, PSNR 14.43 ± 0.19 dB, LPIPS 0.4506 ± 0.0415.",
+    note: "Paper: “Synthesis of Lung Cytology Images Using Pix2Pix Conditional Generative Adversarial Networks for Potential Use in Medical Education” (exploratory feasibility scope only; not clinical validation).",
+    stack: ["Python", "Pix2Pix", "U-Net", "PatchGAN", "torch-fidelity", "LPIPS"],
     link: "https://drive.google.com/file/d/1Nn2h_FtOVUqtWSm1mZdljaG0ChvGj7Ok/view?usp=drive_link",
-    linkLabel: "Read Paper"
+    linkLabel: "Read Manuscript"
   },
   {
-    cat: "llm-nlp",
-    tag: "NLP · KMP",
+    cat: "vision-ml",
+    tag: "Optimization · MILP",
     year: "2026",
-    kind: "NLP · Cross-Platform App",
-    title: "MindCare — Multi-label Mental Health Text Classification",
-    image: "images/mindcare.png",
-    metrics: ["92.74% Weighted F1", "85.86% Accuracy", "9,113 Indonesian Texts"],
-    summary: "Fine-tuned IndoBERT on 9,113 Indonesian texts to detect stress, anxiety, and depression indicators, integrated into a cross-platform mobile experience.",
-    detail: "Achieved 85.86% accuracy, 92.74% weighted F1, and 78.47% macro F1 on multi-label mental health classification. Built a Kotlin Multiplatform application featuring text and audio input, user authentication, personal analytics dashboard, and scheduled check-in reminders communicating via Ktor Client.",
-    stack: ["Python", "PyTorch", "Transformers", "IndoBERT", "Kotlin Multiplatform", "Ktor"],
-    link: "https://drive.google.com/file/d/1FvydHJGWrss0AfaA_4y6JslsxTX2QW4Y/view?usp=sharing",
-    linkLabel: "View Showcase"
-  },
-  {
-    cat: "llm-nlp",
-    tag: "NLP · PyTorch",
-    year: "2026",
-    kind: "NLP · Sequence Labeling",
-    title: "Indonesian Part-of-Speech Tagger (LFF-POS)",
-    image: "images/lff_pos.jpg",
-    metrics: ["94.92% Weighted F1", "81.80% OOV F1", "8-Config Ablation"],
-    summary: "From-scratch PyTorch reimplementation of Linguistic Feature Fusion (BiLSTM + Self-Attention) across 10,030 Indonesian sentences and 24 POS tags, with an interactive Gradio demo.",
-    detail: "Evaluated word, character, affix, and contextual representations through an eight-configuration ablation study, reaching 94.92% overall weighted F1 and strong 81.80% out-of-vocabulary (OOV) weighted F1, packaged with an interactive Gradio inference UI.",
-    stack: ["Python", "PyTorch", "BiLSTM", "Self-Attention", "Gradio"],
-    link: "https://colab.research.google.com/drive/159MpuW_jYrbfWefuY0QPIm-BUrVQBkAH?usp=sharing",
-    linkLabel: "Open Notebook"
+    kind: "Operations Research · Geospatial MILP",
+    role: "Optimization Intern",
+    title: "SPKLU EV Station Siting (Bandung)",
+    image: "images/spklu_p21_map.png",
+    modalImage: "images/spklu_p21_summary.png",
+    fit: "contain",
+    mediaBg: "#ffffff",
+    metrics: ["1,550 Configs", "p = 21 (<5% >3 km)", "1.708 km Weighted Avg"],
+    summary: "Geospatial P-Median MILP optimization for Bandung City EV charging station (SPKLU) siting over the OSMnx road network using PuLP + HiGHS (CBC fallback) & Folium maps.",
+    detail: "Evaluated 31 category combinations × p = 1..50 (1,550 configs: 1,460 optimal, 90 infeasible) across 151 kelurahan demand points and 272 candidate sites using Dijkstra road-network distances. Recommended operational p = 21 achieves a 12,188,303 EV-m objective, 1.708 km weighted avg / 1.706 km median distance (<5% EV >3 km), distributed across 8 offices, 5 SPBU, 3 malls, 3 hospitals, and 2 hotels (mathematical minimum at p = 109 / 272 candidates; subject to land, grid & partner validation).",
+    stack: ["Python", "PuLP", "HiGHS", "CBC", "OSMnx", "Folium"],
+    link: "https://github.com/reevanzaa/Magang-SPKLU",
+    linkLabel: "View on GitHub"
   },
   {
     cat: "vision-ml",
     tag: "Big Data · ML",
     year: "2026",
-    kind: "Big Data · Time-Series Forecasting",
-    title: "E-Commerce Demand Forecasting (PySpark + LightGBM)",
+    kind: "Big Data · Tabular Time-Series ML",
+    role: "Big Data & ML Engineer",
+    title: "E-Commerce Demand Forecasting",
     image: "images/bigdata_forecast.png",
     modalImage: "images/bigdata_comparison.png",
     fit: "contain",
     mediaBg: "#ffffff",
-    metrics: ["109.95M Events", "MAE 1.56 (Normal)", "PySpark + LightGBM"],
-    summary: "Product-level daily demand forecasting pipeline processing 109.95M e-commerce events (~13.67 GiB raw CSV) with PySpark & Parquet into a LightGBM forecasting model across 7,552 active products.",
-    detail: "Converted multi-gigabyte REES46 clickstream logs into Snappy-compressed Parquet with Apache PySpark, ran market-demand & Pareto long-tail EDA (Pandas/PyArrow), and engineered lag, rolling, conversion-ratio, relative-price, and momentum features over a 460,672-row daily panel. LightGBM v2 (log1p target) outperformed Naive and 7-Day MA baselines across MAE (1.5568), RMSE (8.4334), and Non-zero MAPE (62.00%) on normal days, with explicit anomaly evaluation of the 7x spike on 17 Nov.",
-    stack: ["Python", "PySpark", "LightGBM", "Parquet", "Pandas", "PyArrow"],
+    metrics: ["109.95M Events", "1.5568 Normal MAE", "8.4334 RMSE"],
+    summary: "Product-level daily demand forecasting over 109.95M REES46 e-commerce events (~13.67 GiB CSV) using PySpark + Snappy Parquet ETL and LightGBM v2 (log1p + momentum).",
+    detail: "Built a PySpark + Snappy Parquet parallel ETL pipeline feeding Pandas/PyArrow Pareto & seasonality EDA and LightGBM v2 (log1p target + momentum features) across 7,552 active products (460,672 rows, 14-day time split), explicitly isolating the extreme ~7× Nov-17 spike (153,390 purchases). On normal days (18–30 Nov), beats Naive (2.54 MAE), MA-7 (2.35), and LGBM v1 (1.87) with 1.5568 MAE, 8.4334 RMSE, and 62.00% non-zero MAPE (full-period MAE 2.7765). Top gain features: purchases_roll_mean_7 (35.2%), roll_mean_3 (29.0%), views_lag_1 (6.5%).",
+    stack: ["Python", "PySpark", "Parquet", "Pandas", "PyArrow", "LightGBM"],
     link: "https://github.com/reevanzaa/bigdata-ecommerce-demand-forecasting",
     linkLabel: "View on GitHub"
   },
   {
     cat: "vision-ml",
-    tag: "Optimization · GIS",
-    year: "2026",
-    kind: "Operations Research · Spatial ML",
-    title: "EV Charging Station Placement (SPKLU P-Median)",
-    image: "images/spklu_p21_map.png",
-    modalImage: "images/spklu_p21_summary.png",
-    fit: "contain",
-    mediaBg: "#ffffff",
-    metrics: ["1,550 Configs", "21 Optimal Sites", "1.708 km Avg Dist"],
-    summary: "Spatial optimization pipeline for Bandung City EV charging station (SPKLU) placement using a P-Median ILP model over real road-network distances.",
-    detail: "Snapped 151 kelurahan demand points (7,136 weighted EVs) and 272 candidate sites to the strongly connected OSMnx road graph and computed shortest-path matrices via Dijkstra. Evaluated 1,550 configurations and selected 21 optimal sites from 1,460 optimal CBC solutions (avg. distance 1.708 km), complete with Folium interactive maps and monotonicity validation.",
-    stack: ["Python", "PuLP", "NetworkX", "GeoPandas", "Folium", "SciPy"],
-    link: "https://github.com/reevanzaa/Magang-SPKLU",
+    tag: "CV · Anti-Spoofing",
+    year: "2025",
+    kind: "Computer Vision · Attendance & HRIS",
+    role: "CV & AI Backend Engineer",
+    title: "GajadiCair — Face & Gesture Attendance",
+    image: "images/gajadicair.svg",
+    fit: "contain-flush",
+    mediaBg: "#090c14",
+    metrics: ["9 MediaPipe Gestures", "3-Tier Anti-Spoofing", "8 FastAPI Endpoints"],
+    summary: "Dockerized FastAPI AI service combining Haar Cascade + KNN (k=5) face recognition with 9 MediaPipe hand gestures & 3-tier anti-spoofing, feeding an HRIS attendance & payroll backend.",
+    detail: "Mitigates photo/proxy check-in spoofing that compromises daily attendance logs and downstream payroll reconciliation. Exposes 8 Dockerized FastAPI endpoints (/enroll, /recognize, and HRIS sync) with 3-tier liveness verification — Basic (Face), Pro (Face + 1 Gesture), and Ultra (Face + 2 Different Hand Gestures) — integrated directly into daily H/T/I/S/A Attendance Summary and Overview Payroll reconciliation, verified with Pytest.",
+    stack: ["Python", "OpenCV", "MediaPipe", "FastAPI", "Docker", "Pytest"],
+    link: "https://github.com/kanzennn/GajadiCair-Face-Recognition",
     linkLabel: "View on GitHub"
   },
   {
@@ -102,30 +132,68 @@ const PROJECTS = [
     tag: "Research · vLLM",
     year: "2026",
     kind: "LLM Serving · Research Internship",
-    title: "Automated LLM Problem Generator (vLLM)",
+    role: "Research Intern — LLMs (Dec 2025 – Feb 2026)",
+    title: "vLLM Automated Question Generator",
     image: "images/llm_generator.jpg",
-    metrics: ["1,000+ Questions / mo", "~90% Accuracy", "vLLM Serving"],
-    summary: "High-throughput vLLM inference pipeline for automated practice question generation, producing 1,000+ validated questions in one month at ~90% accuracy.",
-    detail: "Designed structured prompt workflows, decoding configurations, and validation loops in collaboration with a Telkom University faculty supervisor to improve generation consistency and scale domain-specific educational datasets.",
-    stack: ["vLLM", "LLM APIs", "Python", "Prompt Engineering", "NLP"],
+    metrics: ["1,000+ Questions (1 mo)", "~90% Accuracy", "vLLM Serving"],
+    summary: "High-throughput vLLM generation pipeline with structured prompt templates and decoding tuning, producing 1,000+ verified practice questions in one month at ~90% accuracy.",
+    detail: "Built during the Dec 2025 – Feb 2026 Telkom University lab internship to scale consistent practice question authoring for large student cohorts through an iterative faculty-supervisor refinement loop.",
+    note: "Internal lab pipeline (Telkom University): model checkpoints, prompts, and generated question banks were hosted on internal laboratory infrastructure.",
+    stack: ["vLLM", "Python", "LLMs", "Prompt Engineering"],
     link: "",
     linkLabel: ""
   },
   {
     cat: "systems",
-    tag: "Desktop · CV",
+    tag: "Desktop · Python",
     year: "2026",
-    kind: "Computer Vision · Desktop App",
-    title: "Iris-Sotoshop — Image Processing Suite",
+    kind: "Desktop CV · Image Processing",
+    role: "Desktop CV Developer",
+    title: "Iris-Sotoshop CV Studio",
     image: "images/iris_real.png",
     fit: "contain-flush",
     mediaBg: "#f0f0f0",
-    metrics: ["Compression + CV", "Segmentation Suite", "Side-by-Side UI"],
-    summary: "Python desktop image-processing studio implementing classical compression, segmentation, edge detection, and morphological pipelines from scratch.",
-    detail: "Features lossless and lossy compression (Huffman, Arithmetic, DCT, RLE), segmentation (Otsu, K-Means, Region Growing, Watershed), edge detectors (Canny, Sobel, Prewitt), noise modeling, and histogram equalization in a multi-pane desktop interface.",
+    metrics: ["Compression + CV", "Segmentation Suite", "Multi-Pane UI"],
+    summary: "Python/OpenCV desktop image-processing studio implementing compression (Huffman, DCT, RLE), segmentation (Otsu, K-Means, Watershed) & edge detection (Canny, Sobel, Prewitt) from scratch.",
+    detail: "Multi-pane Tkinter desktop application displaying original, HSV, Canny edge, and RGB histogram views side-by-side alongside from-scratch implementations of classical compression, morphological operations, noise filters, and segmentation algorithms.",
     stack: ["Python", "OpenCV", "NumPy", "Tkinter"],
     link: "https://github.com/reevanzaa/Iris-Sotoshop",
     linkLabel: "View on GitHub"
+  },
+  {
+    cat: "systems",
+    tag: "Mobile · Kotlin",
+    year: "2025",
+    kind: "Native Android Application",
+    role: "Android Developer",
+    title: "MotionMyAnimeList",
+    image: "images/motion_myanimelist.svg",
+    fit: "contain-flush",
+    mediaBg: "#0b0e18",
+    metrics: ["Ranked Catalog", "Keyword Search", "Local Favorites"],
+    summary: "Native Kotlin Android application for browsing ranked anime (type, episodes, score, rank), real-time keyword search, and local favorites management.",
+    detail: "Built in native Kotlin with Gradle KTS, covering a ranked anime catalog feed displaying title metadata (type, episode count, score, rank), interactive keyword search & filtered results, and persistent local favorites.",
+    stack: ["Kotlin", "Android", "Gradle KTS"],
+    link: "https://github.com/reevanzaa/MotionMyAnimeList",
+    linkLabel: "View on GitHub"
+  },
+  {
+    cat: "systems",
+    archived: true,
+    tag: "Mobile · Kotlin",
+    year: "2025",
+    kind: "Native Android · MotionLab",
+    role: "Android Developer",
+    title: "MotionStore",
+    image: "images/motion_store.svg",
+    fit: "contain-flush",
+    mediaBg: "#0d0e16",
+    metrics: ["Jetpack Compose", "Room + Retrofit", "MVVM · Archived"],
+    summary: "Android e-commerce app built with Jetpack Compose, Room, Retrofit & MVVM — covering catalog explore, product detail, shopping cart, and checkout flow.",
+    detail: "Archived Motion Laboratory Android project implementing a complete e-commerce flow (Explore, Detail, Cart & Checkout) with declarative Jetpack Compose screens, local Room storage, Retrofit networking, and clean MVVM architecture.",
+    stack: ["Kotlin", "Jetpack Compose", "Room", "Retrofit", "MVVM"],
+    link: "https://github.com/reevanzaa/Motion-Store",
+    linkLabel: "View Repo (Archived)"
   }
 ];
 
@@ -133,7 +201,7 @@ const GITHUB_REPOS = [
   {
     name: "UMKM-AI",
     url: "https://github.com/reevanzaa/UMKM-AI",
-    desc: "RAG-powered bookkeeping & financial Q&A assistant with FastAPI, Pydantic schema validation, SQLite ledger, MCP tool server, and Pytest verification.",
+    desc: "Database-grounded bookkeeping & financial Q&A assistant with FastAPI, Pydantic schema validation, SQLite ledger, 4 MCP tools, and Pytest verification.",
     lang: "Python",
     tags: ["RAG", "MCP", "FastAPI", "SQLite"],
     updated: "Dec 2026"
@@ -149,33 +217,33 @@ const GITHUB_REPOS = [
   {
     name: "Magang-SPKLU",
     url: "https://github.com/reevanzaa/Magang-SPKLU",
-    desc: "Bandung City EV charging station (SPKLU) spatial optimization pipeline using P-Median ILP (PuLP/CBC), OSMnx road graphs, and interactive Folium maps.",
+    desc: "Bandung City EV charging station (SPKLU) siting via P-Median MILP (PuLP + HiGHS/CBC), OSMnx road graphs, and interactive Folium maps.",
     lang: "Jupyter Notebook",
-    tags: ["P-Median", "PuLP", "NetworkX", "Folium"],
+    tags: ["P-Median MILP", "PuLP", "OSMnx", "Folium"],
     updated: "Aug 2026"
   },
   {
     name: "Iris-Sotoshop",
     url: "https://github.com/reevanzaa/Iris-Sotoshop",
-    desc: "Python desktop image-processing application covering image compression, edge detection, morphological transforms, and segmentation pipelines.",
+    desc: "Python/OpenCV desktop image-processing studio for compression (Huffman, DCT, RLE), segmentation (Otsu, K-Means, Watershed) & edge detection.",
     lang: "Python",
-    tags: ["OpenCV", "NumPy", "Computer Vision"],
+    tags: ["OpenCV", "NumPy", "Tkinter"],
     updated: "Jun 2026"
   },
   {
-    name: "Absensi-FaceRecognition-HandGesture",
-    url: "https://github.com/reevanzaa/Absensi-FaceRecognition-HandGesture",
-    desc: "Real-time computer vision attendance system combining face recognition with hand gesture verification for anti-spoofing check-ins.",
-    lang: "Python",
-    tags: ["Face Recognition", "Hand Gesture", "OpenCV"],
-    updated: "Nov 2025"
+    name: "MotionMyAnimeList",
+    url: "https://github.com/reevanzaa/MotionMyAnimeList",
+    desc: "Native Kotlin Android application for browsing ranked anime catalogs (type, episodes, score, rank), keyword search, and local favorites.",
+    lang: "Kotlin",
+    tags: ["Kotlin", "Android", "Gradle KTS"],
+    updated: "Feb 2026"
   },
   {
     name: "Motion-Store",
     url: "https://github.com/reevanzaa/Motion-Store",
-    desc: "Native Android mobile store application built with Kotlin for the Motion Laboratory final project.",
+    desc: "Archived Android e-commerce application built with Jetpack Compose, Room, Retrofit & MVVM — explore, product detail, cart & checkout flow.",
     lang: "Kotlin",
-    tags: ["Kotlin", "Android", "Mobile"],
+    tags: ["Jetpack Compose", "Room", "Retrofit", "MVVM"],
     updated: "Feb 2026"
   }
 ];
@@ -215,6 +283,13 @@ PROJECTS.forEach((p, i) => {
   const imgClass = [p.fit || '', p.cropTop ? 'crop-top' : ''].filter(Boolean).join(' ');
   const mediaStyle = p.mediaBg ? ` style="background:${p.mediaBg}"` : '';
 
+  const flagshipBadge = p.flagship
+    ? `<span class="project-flagship">★ ${esc(p.flagship)}</span>`
+    : '';
+  const archivedBadge = p.archived
+    ? `<span class="project-archived">Archived</span>`
+    : '';
+
   el.innerHTML = `
     <div class="project-media"${mediaStyle}>
       <img src="${p.image}" alt="${esc(p.title)}" loading="${i === 0 ? 'eager' : 'lazy'}" class="${imgClass}">
@@ -223,6 +298,8 @@ PROJECTS.forEach((p, i) => {
       <div class="project-meta-row">
         <span class="project-kind">${esc(p.kind)}</span>
         <span class="project-badges-inline">
+          ${flagshipBadge}
+          ${archivedBadge}
           <span class="project-tag">${esc(p.tag)}</span>
           <span class="project-year">${esc(p.year)}</span>
         </span>
@@ -328,8 +405,23 @@ function openProject(i) {
   const metrics = p.metrics
     ? `<div class="modal-metrics">${p.metrics.map(m => `<span>${esc(m)}</span>`).join('')}</div>`
     : '';
-  const link = p.link
+  const primaryLink = p.link
     ? `<a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkLabel)}<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
+    : '';
+  const secondaryLink = p.secondaryLink
+    ? `<a class="btn btn-ghost" href="${p.secondaryLink}" target="_blank" rel="noopener">${esc(p.secondaryLinkLabel)}<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
+    : '';
+  const roleHtml = p.role
+    ? `<div class="modal-role"><span>Role</span><strong>${esc(p.role)}</strong></div>`
+    : '';
+  const noteHtml = p.note
+    ? `<p class="modal-note">${esc(p.note)}</p>`
+    : '';
+  const flagshipModal = p.flagship
+    ? `<span class="project-flagship">★ ${esc(p.flagship)}</span>`
+    : '';
+  const archivedModal = p.archived
+    ? `<span class="project-archived">Archived</span>`
     : '';
   const modalSrc = p.modalImage || p.image;
   const modalClass = p.fit || '';
@@ -337,14 +429,19 @@ function openProject(i) {
   $('#projectBody').innerHTML = `
     <div class="modal-media"${modalStyle}><img src="${modalSrc}" alt="${esc(p.title)}" class="${modalClass}"></div>
     <div class="modal-content">
-      <div class="project-kind">${esc(p.kind)} · ${esc(p.year)}</div>
+      <div class="modal-eyebrow-row">
+        <div class="project-kind">${esc(p.kind)} · ${esc(p.year)}</div>
+        ${flagshipModal}${archivedModal}
+      </div>
       <h3 id="pmTitle">${esc(p.title)}</h3>
+      ${roleHtml}
       ${metrics}
       <p>${esc(p.summary)}</p>
       <p>${esc(p.detail)}</p>
+      ${noteHtml}
       <h4>Tech Stack</h4>
       <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      ${link ? `<div class="modal-actions">${link}</div>` : ''}
+      ${primaryLink || secondaryLink ? `<div class="modal-actions">${primaryLink}${secondaryLink}</div>` : ''}
     </div>`;
   openModal(projectModal);
 }
@@ -496,7 +593,7 @@ const filterBtns = $$('.filter'), filterInd = $('#filterIndicator');
 function placeFilterInd(btn) {
   if (!btn || !filterInd) return;
   filterInd.style.width = btn.offsetWidth + 'px';
-  filterInd.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+  filterInd.style.transform = `translateX(${btn.offsetLeft}px)`;
 }
 filterBtns.forEach(btn => btn.addEventListener('click', () => {
   filterBtns.forEach(b => {
