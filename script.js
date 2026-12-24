@@ -101,6 +101,8 @@ const PROJECTS = [
     title: "E-Commerce Demand Forecasting",
     image: "images/bigdata_forecast.png",
     modalImage: "images/bigdata_comparison.png",
+    modalExtraImage: "images/bigdata_features.png",
+    modalExtraAlt: "Top 15 LightGBM v2 Gain Features",
     fit: "contain",
     mediaBg: "#ffffff",
     metrics: ["109.95M Events", "1.5568 Normal MAE", "8.4334 RMSE"],
@@ -117,8 +119,8 @@ const PROJECTS = [
     kind: "Computer Vision · Attendance & HRIS",
     role: "CV & AI Backend Engineer",
     title: "GajadiCair — Face & Gesture Attendance",
-    image: "images/gajadicair.svg",
-    fit: "contain-flush",
+    image: "images/gajadicair_real.jpg",
+    fit: "",
     mediaBg: "#090c14",
     metrics: ["9 MediaPipe Gestures", "3-Tier Anti-Spoofing", "8 FastAPI Endpoints"],
     summary: "Dockerized FastAPI AI service combining Haar Cascade + KNN (k=5) face recognition with 9 MediaPipe hand gestures & 3-tier anti-spoofing, feeding an HRIS attendance & payroll backend.",
@@ -167,9 +169,9 @@ const PROJECTS = [
     kind: "Native Android Application",
     role: "Android Developer",
     title: "MotionMyAnimeList",
-    image: "images/motion_myanimelist.svg",
-    fit: "contain-flush",
-    mediaBg: "#0b0e18",
+    image: "images/motion_myanimelist_real.jpg",
+    fit: "contain",
+    mediaBg: "#ffffff",
     metrics: ["Ranked Catalog", "Keyword Search", "Local Favorites"],
     summary: "Native Kotlin Android application for browsing ranked anime (type, episodes, score, rank), real-time keyword search, and local favorites management.",
     detail: "Built in native Kotlin with Gradle KTS, covering a ranked anime catalog feed displaying title metadata (type, episode count, score, rank), interactive keyword search & filtered results, and persistent local favorites.",
@@ -185,9 +187,9 @@ const PROJECTS = [
     kind: "Native Android · MotionLab",
     role: "Android Developer",
     title: "MotionStore",
-    image: "images/motion_store.svg",
-    fit: "contain-flush",
-    mediaBg: "#0d0e16",
+    image: "images/motion_store_real.png",
+    fit: "contain",
+    mediaBg: "#f4f5f8",
     metrics: ["Jetpack Compose", "Room + Retrofit", "MVVM · Archived"],
     summary: "Android e-commerce app built with Jetpack Compose, Room, Retrofit & MVVM — covering catalog explore, product detail, shopping cart, and checkout flow.",
     detail: "Archived Motion Laboratory Android project implementing a complete e-commerce flow (Explore, Detail, Cart & Checkout) with declarative Jetpack Compose screens, local Room storage, Retrofit networking, and clean MVVM architecture.",
@@ -426,6 +428,9 @@ function openProject(i) {
   const modalSrc = p.modalImage || p.image;
   const modalClass = p.fit || '';
   const modalStyle = p.mediaBg ? ` style="background:${p.mediaBg}"` : '';
+  const extraImgHtml = p.modalExtraImage
+    ? `<div class="modal-extra-media"${modalStyle}><img src="${p.modalExtraImage}" alt="${esc(p.modalExtraAlt || p.title)}" class="contain" loading="lazy"></div>`
+    : '';
   $('#projectBody').innerHTML = `
     <div class="modal-media"${modalStyle}><img src="${modalSrc}" alt="${esc(p.title)}" class="${modalClass}"></div>
     <div class="modal-content">
@@ -438,6 +443,7 @@ function openProject(i) {
       ${metrics}
       <p>${esc(p.summary)}</p>
       <p>${esc(p.detail)}</p>
+      ${extraImgHtml}
       ${noteHtml}
       <h4>Tech Stack</h4>
       <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
