@@ -30,6 +30,9 @@ const PROJECTS = [
     role: "Project Manager · ML/DL Engineer · NLP & XAI · Mobile Developer",
     title: "MindCare — Explainable Mental Health App",
     image: "images/mindcare.png",
+    modalExtraImage: "images/mindcare_real_screens.png",
+    modalExtraBg: "#f2f5f3",
+    modalExtraAlt: "MindCare Android UI — 7-day trend dashboard, LIME XAI highlights, and session history",
     metrics: ["0.788 Macro F1", "86.95% Accuracy", "19 / 19 UAT", "HKI No. 001392775"],
     summary: "Explainable Indonesian mental-health screening Android app classifying text & voice (Whisper Small) for Stress, Depression & Anxiety with IndoBERT + word-level LIME highlights.",
     detail: "Selected IndoBERT as best across 3 model families and 45+ training configurations (IndoBERT 0.788 macro F1 vs MultiscaleCNN 0.760 and LR+GloVe 0.676), reaching 86.95% accuracy and passing 19/19 UAT cases. Built with Kotlin & Jetpack Compose backed by FastAPI, PostgreSQL & JWT, featuring word-level LIME explanations, a 7-day trend dashboard, session history, and check-in notifications. Registered under Surat Pencatatan Ciptaan (HKI) No. 001392775 (Program Komputer, Universitas Telkom).",
@@ -49,6 +52,9 @@ const PROJECTS = [
     role: "NLP Researcher & Builder",
     title: "Indonesian POS Tagger (LFF-POS)",
     image: "images/lff_pos.jpg",
+    modalExtraImage: "images/lff_pos_gradio.png",
+    modalExtraBg: "#0b0f19",
+    modalExtraAlt: "LFF-POS Live Gradio Demo — Indonesian POS Tagging Output",
     metrics: ["94.92% Weighted F1", "81.80% OOV F1", "10,030 Sentences · 24 Tags"],
     summary: "From-scratch PyTorch reimplementation of Linguistic Feature Fusion (BiLSTM + Self-Attention) across 10,030 Indonesian sentences and 24 POS tags, with an 8-config ablation and live Gradio demo.",
     detail: "Addresses sharp OOV degradation on morphologically rich Indonesian prefix/suffix patterns (me-, -kan, -an) by fusing word, character, affix, and contextual positional features into a BiLSTM encoder with self-attention. Conducted an 8-configuration ablation study to isolate OOV lift, achieving 94.92% overall weighted F1 and 81.80% OOV weighted F1 with an interactive Gradio tagging UI.",
@@ -120,6 +126,9 @@ const PROJECTS = [
     role: "CV & AI Backend Engineer",
     title: "GajadiCair — Face & Gesture Attendance",
     image: "images/gajadicair_real.jpg",
+    modalExtraImage: "images/gajadicair_hris.png",
+    modalExtraBg: "#f4f6fa",
+    modalExtraAlt: "GajadiCair HRIS Backend — Attendance Summary and Overview Payroll",
     fit: "",
     mediaBg: "#090c14",
     metrics: ["9 MediaPipe Gestures", "3-Tier Anti-Spoofing", "8 FastAPI Endpoints"],
@@ -428,8 +437,10 @@ function openProject(i) {
   const modalSrc = p.modalImage || p.image;
   const modalClass = p.fit || '';
   const modalStyle = p.mediaBg ? ` style="background:${p.mediaBg}"` : '';
+  const extraBg = p.modalExtraBg || p.mediaBg;
+  const extraStyle = extraBg ? ` style="background:${extraBg}"` : '';
   const extraImgHtml = p.modalExtraImage
-    ? `<div class="modal-extra-media"${modalStyle}><img src="${p.modalExtraImage}" alt="${esc(p.modalExtraAlt || p.title)}" class="contain" loading="lazy"></div>`
+    ? `<div class="modal-extra-media"${extraStyle}><img src="${p.modalExtraImage}" alt="${esc(p.modalExtraAlt || p.title)}" class="contain" loading="lazy"></div>`
     : '';
   $('#projectBody').innerHTML = `
     <div class="modal-media"${modalStyle}><img src="${modalSrc}" alt="${esc(p.title)}" class="${modalClass}"></div>
